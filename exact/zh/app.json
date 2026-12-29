@@ -1,0 +1,17 @@
+{
+  "name": "UniBridge",
+  "lang": "zh",
+  "app": {
+    "id": "org.unibridge.zh",
+    "name": "UniBridge"
+  },
+  "web_routes": {
+    "external_paths": [
+      "/user",
+      "/admin",
+      "/provider",
+      "/signin",
+      "/language"
+    ]
+  }
+}

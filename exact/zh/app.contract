@@ -1,0 +1,79 @@
+routes nav:
+  home "/" render=build
+
+component App:
+  view:
+    column(background-color="#FBFAF6", color="#172B3D", align-items="center", padding="22px 5% 50px"):
+      column(width="100%", max-width=1000, gap=28):
+        head title="UniBridge · Durham" description="预约本校已认证的学长学姐或职员，一对一陪你办银行卡、电话卡，熟悉交通和第一周的生活。防诈骗咨询永久免费。"
+        row(align-items="center", justify-content="space-between", gap=16):
+          text "UniBridge" font-size=26 font-weight=800 color="#09655F"
+          link "登录" href="/signin" color="#09655F"
+          link "English" href="/language/en" color="#09655F"
+        column(background-color="#094F4E", color="#FFFFFF", padding="40px 6%", border-radius=24, gap=18):
+          text "杜伦试点 · 面向即将入学的国际学生" color="#FFE09A" font-weight=600
+          h1 "初到英国，有走过这条路的学长学姐带你安顿下来。" font-size=38 line-height=1.18 max-width=730
+          text "预约本校已认证的学长学姐或职员，一对一陪你办银行卡、电话卡，熟悉交通和第一周的生活。防诈骗咨询永久免费。" font-size=18 line-height=1.5 max-width=660
+          row(flex-wrap="wrap", gap=12, align-items="center"):
+            link "我是新生 →" href="/user" background-color="#FFE09A" color="#163639" padding="14px 20px" border-radius=12 font-weight=700
+            link "我想成为迎新大使" href="/provider" color="#FFFFFF" padding="14px 12px"
+        text "本地演示 · 模拟审核和支付 · 非杜伦大学官方服务" font-size=14
+        h2 "如何使用" font-size=26
+        row(flex-wrap="wrap", gap=18):
+          column(flex-grow=1, flex-basis=245, gap=8):
+            text "1. 认证一次" font-size=18 font-weight=700 color="#09655F"
+            text "确认你的学校邮箱和学生证。大使同样需要认证，并等待学校批准。" line-height=1.5
+          column(flex-grow=1, flex-basis=245, gap=8):
+            text "2. 选择大使" font-size=18 font-weight=700 color="#09655F"
+            text "按服务、语言、性别、时间和时薪筛选，还可以看其他同学的评价。" line-height=1.5
+          column(flex-grow=1, flex-basis=245, gap=8):
+            text "3. 公共场所见面，平台内付款" font-size=18 font-weight=700 color="#09655F"
+            text "选好时间和公共见面地点。大使接受后你才需要付款。" line-height=1.5
+        h2 "可以预约的服务" font-size=26
+        row(flex-wrap="wrap", gap=14):
+          link href="/user?service=banking" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "银行开户陪同 →" font-weight=700
+              text "陪你去银行预约，帮你看懂开户材料和流程。" font-size=15 line-height=1.5
+          link href="/user?service=sim" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "电话卡与手机套餐 →" font-weight=700
+              text "比较英国各运营商，在官方门店办好电话卡。" font-size=15 line-height=1.5
+          link href="/user?service=transport" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "交通出行 →" font-weight=700
+              text "公交、火车、Railcard 优惠卡，以及去校园的路线。" font-size=15 line-height=1.5
+          link href="/user?service=shopping" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "生活采购 →" font-weight=700
+              text "超市、亚洲超市，以及第一周该买什么。" font-size=15 line-height=1.5
+          link href="/user?service=campus" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "校园与城市导览 →" font-weight=700
+              text "找到你的院系、图书馆和常用的学生服务点。" font-size=15 line-height=1.5
+          link href="/user?service=healthcare" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "注册家庭医生 (GP) →" font-weight=700
+              text "注册家庭医生，了解 NHS 预约看病的流程。" font-size=15 line-height=1.5
+          link href="/user?service=accommodation" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "住宿入住指引 →" font-weight=700
+              text "入住当天的流程、账单和联系人。见面只在公共场所。" font-size=15 line-height=1.5
+          link href="/user?service=academic" flex-grow=1 flex-basis=205 background-color="#E5F4F0" color="#134D4B" padding=20 border-radius=15:
+            column(gap=8):
+              text "学习系统上手 →" font-weight=700
+              text "课表、在线学习平台和图书馆账号。不提供作业代写或辅导。" font-size=15 line-height=1.5
+        h2 "迎新大使绝不会做的事" font-size=24
+        column(gap=10):
+          text "• 索要你的护照、银行卡、PIN、密码或验证码"
+          text "• 经手你的现金，或替你付款"
+          text "• 在私人住处与你见面"
+          text "• 要求你在 UniBridge 之外付款"
+          text "• 提供法律、移民或理财建议"
+          link "如果有人这样做，请立即停止并举报。每一条举报我们都会处理。" href="/user/report" color="#09655F"
+        column(background-color="#094F4E", color="#FFFFFF", padding=28, border-radius=18, gap=14):
+          h2 "接到奇怪的电话或信息？" font-size=24
+          text "问问免费咨询助手，或者阅读安全指南。无需注册。"
+          link "免费防诈骗咨询 →" href="/user/consult" color="#FFE09A"
+          link "阅读安全指南" href="/user/safety" color="#FFFFFF"
+        link "管理" href="/admin" color="#09655F"

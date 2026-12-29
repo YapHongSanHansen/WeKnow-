@@ -1,0 +1,661 @@
+{
+  "providers": [
+    {
+      "id": "prov-xinyi",
+      "name": "Wang Xinyi 王欣怡",
+      "gender": "female",
+      "college": "Ustinov College",
+      "type": "student",
+      "level": "masters",
+      "status": "approved",
+      "course": "MSc Finance",
+      "headline": [
+        "Opened three bank accounts so you only need one",
+        "银行开户踩过的坑，我替你避开"
+      ],
+      "bio": [
+        "I arrived from Hangzhou last year and spent my first week queuing at the wrong counters. I can walk you through the bank appointment, what each letter means, and where to buy what you need for your room.",
+        "去年从杭州来到 Durham，第一周几乎都在排错队。我可以陪你去银行预约，解释每一封信是什么意思，也带你把宿舍需要的东西一次买齐。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "banking",
+        "sim",
+        "shopping"
+      ],
+      "rate": 1800,
+      "windows": [
+        [
+          0,
+          10,
+          14
+        ],
+        [
+          2,
+          13,
+          18
+        ],
+        [
+          5,
+          10,
+          16
+        ]
+      ]
+    },
+    {
+      "id": "prov-jiahao",
+      "name": "Li Jiahao 李嘉豪",
+      "gender": "male",
+      "college": "Collingwood College",
+      "type": "student",
+      "level": "undergraduate",
+      "status": "approved",
+      "course": "BSc Computer Science, Year 3",
+      "headline": [
+        "Phones, trains and the fastest way up the hill",
+        "手机套餐、火车票，还有上山最快的路"
+      ],
+      "bio": [
+        "Third year, originally from Guangzhou. I know which mobile plans work in college rooms, how railcards pay for themselves, and how the timetable and learning platform fit together.",
+        "大三，来自广州。哪家信号在宿舍最好、Railcard 怎么回本、课表和学习平台怎么用，我都可以带你过一遍。"
+      ],
+      "languages": [
+        "cmn",
+        "yue",
+        "en"
+      ],
+      "services": [
+        "sim",
+        "transport",
+        "campus",
+        "academic"
+      ],
+      "rate": 1500,
+      "windows": [
+        [
+          1,
+          14,
+          19
+        ],
+        [
+          3,
+          14,
+          19
+        ],
+        [
+          6,
+          11,
+          17
+        ]
+      ]
+    },
+    {
+      "id": "prov-yutong",
+      "name": "Chen Yutong 陈雨桐",
+      "gender": "female",
+      "college": "St Aidan's College",
+      "type": "student",
+      "level": "undergraduate",
+      "status": "approved",
+      "course": "LLB Law, Year 2",
+      "headline": [
+        "Calm help with forms, doctors and deposits",
+        "表格、看病、押金，慢慢来不慌"
+      ],
+      "bio": [
+        "I read contracts for fun. I can sit with you through GP registration, explain what your accommodation paperwork is asking for, and go with you to the bank.",
+        "法学二年级，喜欢读各种条款。可以陪你注册 GP、看懂住宿文件，也可以陪你去银行。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "banking",
+        "healthcare",
+        "accommodation"
+      ],
+      "rate": 2000,
+      "windows": [
+        [
+          0,
+          15,
+          19
+        ],
+        [
+          4,
+          10,
+          15
+        ],
+        [
+          5,
+          13,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "prov-lei",
+      "name": "Zhao Lei 赵磊",
+      "gender": "male",
+      "college": "Ustinov College",
+      "type": "student",
+      "level": "phd",
+      "status": "approved",
+      "course": "PhD Engineering",
+      "headline": [
+        "Four years in Durham, every bus route memorised",
+        "在 Durham 四年，每条公交线都熟"
+      ],
+      "bio": [
+        "PhD student from Xi'an. I can show you the buses, the cheapest supermarket run, and the quiet study spots most people find in their final year.",
+        "来自西安的博士生。带你坐公交、找最划算的超市，还有大多数人毕业前才发现的安静自习点。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "transport",
+        "shopping",
+        "campus"
+      ],
+      "rate": 1400,
+      "windows": [
+        [
+          2,
+          9,
+          13
+        ],
+        [
+          4,
+          13,
+          18
+        ],
+        [
+          6,
+          10,
+          14
+        ]
+      ]
+    },
+    {
+      "id": "prov-weiling",
+      "name": "Tan Wei Ling 陈慧玲",
+      "gender": "female",
+      "college": "Josephine Butler College",
+      "type": "student",
+      "level": "undergraduate",
+      "status": "approved",
+      "course": "BA Accounting, Year 3",
+      "headline": [
+        "Four languages, one very organised checklist",
+        "四种语言，一份清清楚楚的清单"
+      ],
+      "bio": [
+        "I'm from Penang and speak Mandarin, Cantonese, Malay and English. I keep a checklist for arrival week and I'm happy to go through it with you, one stop at a time.",
+        "来自槟城，会说普通话、粤语、马来语和英语。我有一份到校第一周的清单，可以陪你一站一站办完。"
+      ],
+      "languages": [
+        "cmn",
+        "yue",
+        "ms",
+        "en"
+      ],
+      "services": [
+        "banking",
+        "shopping",
+        "campus",
+        "academic"
+      ],
+      "rate": 1600,
+      "windows": [
+        [
+          1,
+          10,
+          14
+        ],
+        [
+          3,
+          10,
+          14
+        ],
+        [
+          5,
+          9,
+          13
+        ]
+      ]
+    },
+    {
+      "id": "prov-zixuan",
+      "name": "Huang Zixuan 黄子轩",
+      "gender": "male",
+      "college": "Stephenson College",
+      "type": "student",
+      "level": "masters",
+      "status": "approved",
+      "course": "MSc Data Science",
+      "headline": [
+        "Get your accounts, apps and timetable working",
+        "把账号、App 和课表一次配好"
+      ],
+      "bio": [
+        "From Chengdu. I'll help you set up the university systems on your laptop and phone, find your lecture rooms, and choose a SIM that works with them.",
+        "来自成都。帮你在电脑和手机上配好学校的各种系统，找到上课的教室，再选一张合适的电话卡。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "academic",
+        "campus",
+        "sim"
+      ],
+      "rate": 1700,
+      "windows": [
+        [
+          0,
+          9,
+          12
+        ],
+        [
+          2,
+          15,
+          19
+        ],
+        [
+          4,
+          15,
+          19
+        ]
+      ]
+    },
+    {
+      "id": "prov-ruoxi",
+      "name": "Sun Ruoxi 孙若溪",
+      "gender": "female",
+      "college": "Van Mildert College",
+      "type": "student",
+      "level": "undergraduate",
+      "status": "approved",
+      "course": "BA Education, Year 3",
+      "headline": [
+        "A friendly first week, from GP to groceries",
+        "从注册 GP 到买菜，陪你过好第一周"
+      ],
+      "bio": [
+        "I'm from Nanjing and volunteered at Welcome Week twice. I'm good with nervous first days: registering with a doctor, moving in, and finding food that tastes like home.",
+        "来自南京，做过两届迎新志愿者。注册医生、搬进宿舍、找到家乡味，紧张的第一天交给我。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "healthcare",
+        "accommodation",
+        "shopping",
+        "transport"
+      ],
+      "rate": 1500,
+      "windows": [
+        [
+          1,
+          9,
+          13
+        ],
+        [
+          3,
+          15,
+          19
+        ],
+        [
+          6,
+          13,
+          18
+        ]
+      ]
+    },
+    {
+      "id": "prov-emma",
+      "name": "Emma Clarke",
+      "gender": "female",
+      "college": "International student support",
+      "type": "staff",
+      "level": "staff",
+      "status": "approved",
+      "course": "International student adviser",
+      "headline": [
+        "Staff drop-in for arrival questions",
+        "学校职员答疑：到校相关问题"
+      ],
+      "bio": [
+        "I work in international student support. Book a free session for questions about registration, bank letters and where to find the right university office.",
+        "我在国际学生支持部门工作。关于注册、银行信函、该找哪个办公室等问题，可以预约免费的答疑时间。"
+      ],
+      "languages": [
+        "en"
+      ],
+      "services": [
+        "banking",
+        "healthcare",
+        "campus"
+      ],
+      "rate": 0,
+      "windows": [
+        [
+          0,
+          10,
+          12
+        ],
+        [
+          2,
+          10,
+          12
+        ],
+        [
+          4,
+          10,
+          12
+        ]
+      ]
+    },
+    {
+      "id": "prov-yang",
+      "name": "Liu Yang 刘洋",
+      "gender": "male",
+      "college": "Hatfield College",
+      "type": "student",
+      "level": "undergraduate",
+      "status": "pending",
+      "course": "BA Economics, Year 2",
+      "headline": [
+        "Weekend help with shopping and transport",
+        "周末带你采购、熟悉交通"
+      ],
+      "bio": [
+        "Second year from Qingdao. I'd like to help new students at weekends.",
+        "来自青岛的大二学生，想在周末帮助新同学。"
+      ],
+      "languages": [
+        "cmn",
+        "en"
+      ],
+      "services": [
+        "shopping",
+        "transport"
+      ],
+      "rate": 1500,
+      "windows": [
+        [
+          5,
+          10,
+          14
+        ]
+      ]
+    }
+  ],
+  "bookings": [
+    {
+      "id": "UB-DEMO01",
+      "student": "stu-mei",
+      "provider": "prov-xinyi",
+      "service": "banking",
+      "startsAt": [
+        -6,
+        0
+      ],
+      "hours": 2,
+      "location": "market",
+      "note": "I have a bank appointment and I'm nervous about the forms.",
+      "status": "completed",
+      "payout": "paid",
+      "review": [
+        5,
+        "Xinyi explained every form before I signed it. I left with an account and a lot less stress."
+      ]
+    },
+    {
+      "id": "UB-DEMO02",
+      "student": "stu-mei",
+      "provider": "prov-jiahao",
+      "service": "sim",
+      "startsAt": [
+        2,
+        0
+      ],
+      "hours": 1,
+      "location": "market",
+      "note": "Need a SIM that works in college.",
+      "status": "confirmed"
+    },
+    {
+      "id": "UB-DEMO03",
+      "student": "stu-mei",
+      "provider": "prov-yutong",
+      "service": "healthcare",
+      "startsAt": [
+        3,
+        0
+      ],
+      "hours": 1,
+      "location": "palatine",
+      "note": "I want to register with a GP.",
+      "status": "accepted"
+    },
+    {
+      "id": "UB-DEMO04",
+      "student": "stu-mei",
+      "provider": "prov-lei",
+      "service": "transport",
+      "startsAt": [
+        4,
+        0
+      ],
+      "hours": 2,
+      "location": "station",
+      "note": "How do I get to Newcastle airport?",
+      "status": "requested"
+    },
+    {
+      "id": "UB-DEMO05",
+      "student": "stu-tong",
+      "provider": "prov-xinyi",
+      "service": "shopping",
+      "startsAt": [
+        -10,
+        0
+      ],
+      "hours": 1,
+      "location": "market",
+      "status": "completed",
+      "payout": "paid",
+      "review": [
+        5,
+        "Found everything for my room in one trip."
+      ]
+    },
+    {
+      "id": "UB-DEMO06",
+      "student": "stu-tong",
+      "provider": "prov-jiahao",
+      "service": "campus",
+      "startsAt": [
+        -8,
+        0
+      ],
+      "hours": 2,
+      "location": "library",
+      "status": "completed",
+      "payout": "pending",
+      "review": [
+        4,
+        "Very clear tour. We ran out of time for the science site."
+      ]
+    },
+    {
+      "id": "UB-DEMO07",
+      "student": "stu-jing",
+      "provider": "prov-yutong",
+      "service": "banking",
+      "startsAt": [
+        -12,
+        0
+      ],
+      "hours": 2,
+      "location": "market",
+      "status": "completed",
+      "payout": "paid",
+      "review": [
+        5,
+        "Patient and careful. She never touched my documents, just explained them."
+      ]
+    },
+    {
+      "id": "UB-DEMO08",
+      "student": "stu-jing",
+      "provider": "prov-weiling",
+      "service": "shopping",
+      "startsAt": [
+        -4,
+        0
+      ],
+      "hours": 1,
+      "location": "market",
+      "status": "completed",
+      "payout": "pending",
+      "review": [
+        5,
+        "Her checklist saved me two extra trips."
+      ]
+    },
+    {
+      "id": "UB-DEMO09",
+      "student": "stu-tong",
+      "provider": "prov-lei",
+      "service": "transport",
+      "startsAt": [
+        -3,
+        0
+      ],
+      "hours": 1,
+      "location": "bus",
+      "status": "completed",
+      "payout": "pending",
+      "review": [
+        3,
+        "Helpful once we started, but he arrived 25 minutes late."
+      ]
+    },
+    {
+      "id": "UB-DEMO10",
+      "student": "stu-jing",
+      "provider": "prov-ruoxi",
+      "service": "healthcare",
+      "startsAt": [
+        -9,
+        0
+      ],
+      "hours": 1,
+      "location": "palatine",
+      "status": "completed",
+      "payout": "paid",
+      "review": [
+        4,
+        "Registered with a GP in under an hour."
+      ]
+    },
+    {
+      "id": "UB-DEMO11",
+      "student": "stu-tong",
+      "provider": "prov-zixuan",
+      "service": "academic",
+      "startsAt": [
+        -7,
+        0
+      ],
+      "hours": 1,
+      "location": "library",
+      "status": "completed",
+      "payout": "paid",
+      "review": [
+        5,
+        "My timetable finally makes sense."
+      ]
+    },
+    {
+      "id": "UB-DEMO12",
+      "student": "stu-jing",
+      "provider": "prov-xinyi",
+      "service": "banking",
+      "startsAt": [
+        5,
+        0
+      ],
+      "hours": 1,
+      "location": "market",
+      "note": "My bank asked for a letter from the university. Which one?",
+      "status": "requested"
+    },
+    {
+      "id": "UB-DEMO13",
+      "student": "stu-tong",
+      "provider": "prov-xinyi",
+      "service": "sim",
+      "startsAt": [
+        7,
+        2
+      ],
+      "hours": 1,
+      "location": "market",
+      "status": "accepted"
+    },
+    {
+      "id": "UB-DEMO14",
+      "student": "stu-jing",
+      "provider": "prov-xinyi",
+      "service": "shopping",
+      "startsAt": [
+        2,
+        1
+      ],
+      "hours": 1,
+      "location": "market",
+      "note": "Bedding and kitchen things.",
+      "status": "confirmed"
+    },
+    {
+      "id": "UB-DEMO15",
+      "student": "stu-tong",
+      "provider": "prov-weiling",
+      "service": "campus",
+      "startsAt": [
+        6,
+        0
+      ],
+      "hours": 1,
+      "location": "su",
+      "status": "cancelled",
+      "cancelledBy": "student"
+    },
+    {
+      "id": "UB-DEMO16",
+      "student": "stu-mei",
+      "provider": "prov-emma",
+      "service": "campus",
+      "startsAt": [
+        5,
+        0
+      ],
+      "hours": 1,
+      "location": "palatine",
+      "note": "Question about my bank letter.",
+      "status": "confirmed"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+/target
+/.data
+.env*
+/exact/.exact
+/exact/build
+/exact/*/dist/
+/exact/*/.exact/
+/API.md
+/src/landing.json

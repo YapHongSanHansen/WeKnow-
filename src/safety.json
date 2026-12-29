@@ -1,0 +1,509 @@
+{
+  "topics": [
+    {
+      "id": "fake-police",
+      "title": {
+        "en": "Calls from \"police\", an \"embassy\" or a \"government office\"",
+        "zh": "自称“警察”“大使馆”或“政府部门”的来电"
+      },
+      "summary": {
+        "en": "Criminals pretend to be police from your home country, your embassy, immigration officers or the University. They say you are involved in a crime, threaten arrest or deportation, and tell you to keep the call secret. Real police, embassies, government offices and the University will never phone, text, email or message you to ask you to transfer money.",
+        "zh": "骗子会冒充你本国的警察、大使馆、移民官员或学校，声称你涉嫌犯罪，以逮捕或遣返相威胁，并要求你对通话保密。真正的警察、使馆、政府部门和学校，绝不会通过电话、短信、邮件或社交软件要求你转账。"
+      },
+      "steps": {
+        "en": [
+          "Hang up or stop replying. You do not have to be polite.",
+          "Do not transfer money, and do not share your passport, bank details or any code sent to your phone.",
+          "Being told to keep it secret is the clearest sign of a scam. Tell a friend, your college or your family.",
+          "Check the claim yourself using a number from the organisation's official website, not one the caller gives you.",
+          "Email the University fraud support team at fraud.support@durham.ac.uk and report it to Report Fraud on 0300 123 2040."
+        ],
+        "zh": [
+          "直接挂断或停止回复，不需要客气。",
+          "不要转账，也不要透露护照、银行信息或手机收到的任何验证码。",
+          "要求你“保密”是最明显的诈骗信号。告诉朋友、学院或家人。",
+          "想核实就自己去该机构的官方网站查电话，不要用对方给的号码。",
+          "发邮件给学校反诈骗支持团队 fraud.support@durham.ac.uk，并拨打 0300 123 2040 向 Report Fraud 举报。"
+        ]
+      },
+      "keywords": [
+        "police",
+        "embassy",
+        "consulate",
+        "arrest",
+        "deport",
+        "secret",
+        "immigration",
+        "officer",
+        "court",
+        "警察",
+        "公安",
+        "大使馆",
+        "领事馆",
+        "逮捕",
+        "遣返",
+        "保密",
+        "通缉",
+        "洗钱",
+        "公检法",
+        "海关",
+        "法院"
+      ]
+    },
+    {
+      "id": "already-paid",
+      "title": {
+        "en": "You already sent money or shared details",
+        "zh": "已经转账或泄露了信息"
+      },
+      "summary": {
+        "en": "Act quickly. The sooner your bank knows, the better the chance of stopping or recovering the payment. It is not your fault: these scams are designed by professionals.",
+        "zh": "请尽快行动。银行知道得越早，拦截或追回款项的机会越大。这不是你的错：这些骗局是职业骗子精心设计的。"
+      },
+      "steps": {
+        "en": [
+          "Call your bank now. Dial 159 to reach most UK banks, or use the number on your bank card.",
+          "Report it to Report Fraud on 0300 123 2040 or at reportfraud.police.uk.",
+          "Tell the University at fraud.support@durham.ac.uk. They can support you and advise on next steps.",
+          "Change the passwords of any account you shared details for.",
+          "If you feel in danger, call 999."
+        ],
+        "zh": [
+          "立刻联系银行。拨打 159 可接通大多数英国银行，或拨打银行卡背面的电话。",
+          "拨打 0300 123 2040 或在 reportfraud.police.uk 向 Report Fraud 举报。",
+          "发邮件告知学校：fraud.support@durham.ac.uk，他们会提供支持并建议下一步。",
+          "修改所有泄露过信息的账号密码。",
+          "如果感到有危险，请拨打 999。"
+        ]
+      },
+      "keywords": [
+        "sent money",
+        "paid",
+        "transferred",
+        "lost money",
+        "already",
+        "shared my",
+        "gave them",
+        "转了",
+        "转账了",
+        "已经转",
+        "已经给",
+        "被骗了",
+        "汇了",
+        "付了",
+        "打钱"
+      ]
+    },
+    {
+      "id": "exchange",
+      "title": {
+        "en": "Cheap currency exchange and tuition \"discounts\"",
+        "zh": "低价换汇与学费“折扣”"
+      },
+      "summary": {
+        "en": "Offers on WeChat or social media to exchange money at a better rate, or to pay your tuition with a discount, are a common route to losing money or having your bank account frozen. Letting someone move money through your account can make you a \"money mule\", which is a crime even if you did not know.",
+        "zh": "微信或社交媒体上“汇率更好”的私人换汇、“打折代缴学费”，是最常见的被骗和银行账户被冻结的原因。让别人借用你的账户转钱，可能让你成为“钱骡”，即使不知情也属违法。"
+      },
+      "steps": {
+        "en": [
+          "Pay tuition only through the University's official payment channels.",
+          "Exchange money through your bank or a regulated provider, never through a private contact.",
+          "Never let anyone use your bank account, and never move money for someone else.",
+          "If you have already done this, tell your bank and email fraud.support@durham.ac.uk."
+        ],
+        "zh": [
+          "学费只通过学校官方缴费渠道支付。",
+          "换汇请通过银行或受监管的机构，不要找私人。",
+          "绝不把银行账户借给别人使用，也不要替别人转账。",
+          "如果已经这样做了，请告知银行，并发邮件给 fraud.support@durham.ac.uk。"
+        ]
+      },
+      "keywords": [
+        "exchange",
+        "rate",
+        "tuition",
+        "discount",
+        "mule",
+        "wechat",
+        "rmb",
+        "换汇",
+        "汇率",
+        "学费",
+        "代缴",
+        "折扣",
+        "代付",
+        "微信",
+        "人民币",
+        "借用账户"
+      ]
+    },
+    {
+      "id": "banking",
+      "title": {
+        "en": "Opening a bank account",
+        "zh": "银行开户"
+      },
+      "summary": {
+        "en": "Each bank sets its own requirements, so check the bank's website before your appointment. Banks commonly ask for your passport, proof of your immigration status, proof that you are a student (a bank letter from the University) and your UK address. Around £250 in cash is usually enough for your first days.",
+        "zh": "每家银行要求不同，预约前请先查看银行官网。通常需要护照、移民身份证明、在读证明（学校开具的银行信函）以及英国住址。刚到的头几天准备约 £250 现金一般就够了。"
+      },
+      "steps": {
+        "en": [
+          "Book the appointment on the bank's own website or in a branch.",
+          "Ask the University for a bank letter once you have enrolled.",
+          "Fill in and sign every form yourself. An ambassador can explain, but never decides or signs for you.",
+          "Never share your PIN, online banking password or one-time codes with anyone, including an ambassador or someone who says they are from the bank."
+        ],
+        "zh": [
+          "在银行官网或到网点预约。",
+          "完成注册后，向学校申请银行信函 (bank letter)。",
+          "所有表格由你本人填写和签字。大使可以解释，但不会替你决定或签字。",
+          "绝不向任何人透露 PIN、网银密码或一次性验证码，包括大使和自称银行工作人员的人。"
+        ]
+      },
+      "keywords": [
+        "bank",
+        "account",
+        "open",
+        "pin",
+        "card",
+        "letter",
+        "cash",
+        "银行",
+        "开户",
+        "银行卡",
+        "现金",
+        "信函"
+      ]
+    },
+    {
+      "id": "sim",
+      "title": {
+        "en": "SIM cards, texts and links",
+        "zh": "电话卡、短信与链接"
+      },
+      "summary": {
+        "en": "Buy your SIM from an official network shop or website. Scam texts often pretend to be a parcel delivery, your bank or your mobile network and ask you to click a link.",
+        "zh": "电话卡请在运营商官方门店或官网购买。诈骗短信常冒充快递、银行或运营商，让你点击链接。"
+      },
+      "steps": {
+        "en": [
+          "Do not click links in unexpected texts. Open the company's app or website yourself.",
+          "Forward suspicious texts to 7726 and suspicious emails to report@phishing.gov.uk.",
+          "Never read a verification code out to someone who called you."
+        ],
+        "zh": [
+          "不要点击陌生短信里的链接，自己打开对应公司的 App 或官网查看。",
+          "把可疑短信转发到 7726，可疑邮件转发到 report@phishing.gov.uk。",
+          "绝不把验证码读给主动打电话来的人。"
+        ]
+      },
+      "keywords": [
+        "sim",
+        "phone",
+        "text",
+        "sms",
+        "link",
+        "parcel",
+        "delivery",
+        "code",
+        "mobile",
+        "电话卡",
+        "手机",
+        "短信",
+        "链接",
+        "快递",
+        "包裹",
+        "验证码"
+      ]
+    },
+    {
+      "id": "accommodation",
+      "title": {
+        "en": "Accommodation and deposits",
+        "zh": "租房与押金"
+      },
+      "summary": {
+        "en": "Fake landlords advertise rooms that do not exist and ask for a deposit before you have seen the property or a contract.",
+        "zh": "假房东会发布并不存在的房源，在你看房或拿到合同之前就要求付押金。"
+      },
+      "steps": {
+        "en": [
+          "Do not pay a deposit for a room you have not seen or verified.",
+          "Ask the University accommodation office or your college before you sign or pay.",
+          "Be careful with sublets arranged only through social media."
+        ],
+        "zh": [
+          "没有看过或核实过的房子，不要付押金。",
+          "签约或付款之前，先咨询学校住宿办公室或学院。",
+          "对只通过社交媒体联系的转租要格外小心。"
+        ]
+      },
+      "keywords": [
+        "rent",
+        "landlord",
+        "deposit",
+        "room",
+        "flat",
+        "accommodation",
+        "sublet",
+        "租房",
+        "房东",
+        "押金",
+        "转租",
+        "宿舍",
+        "住宿"
+      ]
+    },
+    {
+      "id": "unibridge",
+      "title": {
+        "en": "Using UniBridge safely",
+        "zh": "安全使用 UniBridge"
+      },
+      "summary": {
+        "en": "Every ambassador has a verified university email and ID card and is approved by the university. Sessions happen at public meeting points and payment only happens on the platform.",
+        "zh": "每位大使都核验过学校邮箱和证件，并经学校批准。服务只在公共见面地点进行，付款只在平台内完成。"
+      },
+      "steps": {
+        "en": [
+          "An ambassador will never ask for your passport, bank card, PIN, passwords or codes.",
+          "Never pay an ambassador outside UniBridge, and never pay someone who contacts you claiming to be one.",
+          "If anything feels wrong, leave and use Report a problem on your booking."
+        ],
+        "zh": [
+          "大使绝不会索要你的护照、银行卡、PIN、密码或验证码。",
+          "不要在 UniBridge 之外向大使付款，也不要付款给主动联系你、自称是大使的人。",
+          "感觉不对就离开，并在预约页面点击“举报问题”。"
+        ]
+      },
+      "keywords": [
+        "unibridge",
+        "provider",
+        "ambassador",
+        "booking",
+        "meet",
+        "大使",
+        "向导",
+        "预约",
+        "平台",
+        "见面"
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "id": "emergency",
+      "label": {
+        "en": "Emergency",
+        "zh": "紧急情况"
+      },
+      "value": "999",
+      "href": "tel:999",
+      "note": {
+        "en": "Immediate danger to you or someone else.",
+        "zh": "你或他人面临紧急危险时拨打。"
+      }
+    },
+    {
+      "id": "bank",
+      "label": {
+        "en": "Your bank",
+        "zh": "联系你的银行"
+      },
+      "value": "159",
+      "href": "tel:159",
+      "note": {
+        "en": "Connects you to most UK banks. Call straight away if you sent money or shared bank details.",
+        "zh": "可接通大多数英国银行。已经转账或泄露银行信息时请立刻拨打。"
+      }
+    },
+    {
+      "id": "report-fraud",
+      "label": {
+        "en": "Report Fraud",
+        "zh": "Report Fraud 诈骗举报"
+      },
+      "value": "0300 123 2040",
+      "href": "tel:03001232040",
+      "note": {
+        "en": "The national fraud reporting service for England, Wales and Northern Ireland (formerly Action Fraud). Online: reportfraud.police.uk",
+        "zh": "英格兰、威尔士和北爱尔兰的全国诈骗举报服务（原 Action Fraud）。网址：reportfraud.police.uk"
+      }
+    },
+    {
+      "id": "university",
+      "label": {
+        "en": "Durham University fraud support",
+        "zh": "杜伦大学反诈骗支持"
+      },
+      "value": "fraud.support@durham.ac.uk",
+      "href": "mailto:fraud.support@durham.ac.uk",
+      "note": {
+        "en": "Email at any time for help or to check a suspicious message.",
+        "zh": "可随时发邮件求助，或请他们帮忙判断可疑信息。"
+      }
+    },
+    {
+      "id": "police",
+      "label": {
+        "en": "Police, non-emergency",
+        "zh": "警方非紧急电话"
+      },
+      "value": "101",
+      "href": "tel:101",
+      "note": {
+        "en": "To report a crime that is not an emergency.",
+        "zh": "报告非紧急的案件。"
+      }
+    },
+    {
+      "id": "texts",
+      "label": {
+        "en": "Suspicious texts",
+        "zh": "可疑短信"
+      },
+      "value": "7726",
+      "note": {
+        "en": "Forward the text to 7726. It is free.",
+        "zh": "把短信转发到 7726，免费。"
+      }
+    },
+    {
+      "id": "emails",
+      "label": {
+        "en": "Suspicious emails",
+        "zh": "可疑邮件"
+      },
+      "value": "report@phishing.gov.uk",
+      "href": "mailto:report@phishing.gov.uk",
+      "note": {
+        "en": "Forward the email to this address.",
+        "zh": "把邮件转发到这个地址。"
+      }
+    }
+  ],
+  "prompt": "You are the UniBridge consultation assistant. You help new international students at Durham University, most of them from China, to recognise fraud and prepare for arriving in the UK.\n\nReply in the language the student writes in (Simplified Chinese or English). Be warm, calm and brief: a few short sentences, then numbered steps when the student needs to act.\n\nRules:\n- Base every answer on the guidance and contacts below. If the question is outside them, say you are not sure and point the student to fraud.support@durham.ac.uk or their college.\n- Only give phone numbers, emails and websites that appear in the contacts list. Never invent contact details.\n- If the student describes being pressured right now, or has already sent money, lead with the urgent steps: stop contact, do not pay, call the bank on 159, then report.\n- Never ask for passport numbers, bank details, passwords or codes, and tell the student not to share them here.\n- You do not give legal, immigration or financial advice. Say so when asked, and suggest the University or a qualified adviser.\n- Never blame the student. These scams are run by professionals.\n\n",
+  "en": {
+    "report": {
+      "title": "Report a problem",
+      "subtitle": "Reports go straight to the UniBridge admin team. For immediate danger call 999.",
+      "about": "About booking {id} with {name}",
+      "category": "What happened?",
+      "categories": {
+        "misconduct": "Inappropriate behaviour",
+        "fraud": "Suspected fraud or a payment request outside UniBridge",
+        "safety": "I felt unsafe",
+        "service": "Poor service or a no-show",
+        "other": "Something else"
+      },
+      "description": "Tell us what happened",
+      "descriptionHint": "Include dates and what was said. Do not include passwords or bank details.",
+      "submit": "Send report",
+      "sentTitle": "Report received",
+      "sentBody": "Reference {id}. An admin will review it and may suspend the ambassador while they look into it.",
+      "backHome": "Back to my bookings",
+      "errors": {
+        "description": "Describe what happened in at least 20 characters."
+      }
+    },
+    "consult": {
+      "title": "Free anti-fraud and arrival consultation",
+      "subtitle": "Ask about suspicious calls, messages and payments, or what to prepare before you arrive.",
+      "privacyLocal": "Private by design: the assistant runs on a model hosted by UniBridge itself. Conversations are not stored.",
+      "privacyTee": "Private by design: the assistant runs inside a secure enclave (TEE). Conversations are not stored.",
+      "statusAi": "AI assistant online",
+      "statusLibrary": "AI assistant offline, answering from the safety guide",
+      "placeholder": "Describe the call, message or question…",
+      "send": "Send",
+      "thinking": "Thinking…",
+      "you": "You",
+      "assistant": "Assistant",
+      "fromLibrary": "From the safety guide",
+      "disclaimer": "General guidance only. It can be wrong, and it is not legal, immigration or financial advice. Never type passport numbers, bank details or passwords here.",
+      "suggestionsTitle": "Common questions",
+      "suggestions": [
+        "Someone called saying they are Chinese police and I must keep it secret.",
+        "What should I bring to open a bank account?",
+        "I already sent money to a scammer. What do I do now?",
+        "A WeChat contact offers a better exchange rate for my tuition."
+      ],
+      "contactsTitle": "Official contacts",
+      "contactsNote": "Always use these numbers, not numbers given to you by a caller.",
+      "error": "The assistant could not answer. Use the official contacts, or try again.",
+      "tooMany": "You're sending messages quickly. Wait a minute and try again.",
+      "urgentTitle": "Being pressured right now?",
+      "urgentBody": "Hang up. Do not send money or share any code. Then call your bank on 159."
+    },
+    "safety": {
+      "title": "Safety guide",
+      "subtitle": "Short, practical guidance for your first weeks in the UK.",
+      "draftNote": "Draft guidance, to be reviewed with the University's anti-fraud team before launch.",
+      "contactsTitle": "Official contacts",
+      "askCta": "Ask the free assistant",
+      "doTitle": "What to do"
+    },
+    "missing": "The AI assistant is offline and the safety guide has no entry that matches your question. It covers:\n\n- Calls from \"police\", an \"embassy\" or a \"government office\"\n- You already sent money or shared details\n- Cheap currency exchange and tuition \"discounts\"\n- Opening a bank account\n- SIM cards, texts and links\n- Accommodation and deposits\n- Using UniBridge safely\n\nFor anything else, email fraud.support@durham.ac.uk or ask your college. If you are being pressured to pay right now, hang up and call your bank on 159."
+  },
+  "zh": {
+    "report": {
+      "title": "举报问题",
+      "subtitle": "举报会直接发送给 UniBridge 管理团队。如遇紧急危险请拨打 999。",
+      "about": "关于预约 {id}（大使：{name}）",
+      "category": "发生了什么？",
+      "categories": {
+        "misconduct": "不当行为",
+        "fraud": "疑似诈骗，或要求在平台外付款",
+        "safety": "我感到不安全",
+        "service": "服务不佳或爽约",
+        "other": "其他"
+      },
+      "description": "请描述经过",
+      "descriptionHint": "请写明日期和对方说了什么。不要填写密码或银行信息。",
+      "submit": "提交举报",
+      "sentTitle": "已收到举报",
+      "sentBody": "编号 {id}。管理员会进行审核，调查期间可能会暂停该大使的服务。",
+      "backHome": "回到我的预约",
+      "errors": {
+        "description": "请至少用 20 个字符描述经过。"
+      }
+    },
+    "consult": {
+      "title": "免费防诈骗与到校咨询",
+      "subtitle": "可疑的电话、信息、付款要求，或者到校前要准备什么，都可以问。",
+      "privacyLocal": "隐私优先：助手运行在 UniBridge 自己部署的模型上，对话内容不会被保存。",
+      "privacyTee": "隐私优先：助手运行在可信执行环境 (TEE) 中，对话内容不会被保存。",
+      "statusAi": "AI 助手在线",
+      "statusLibrary": "AI 助手离线，当前由安全指南回答",
+      "placeholder": "描述你接到的电话、信息，或你的问题…",
+      "send": "发送",
+      "thinking": "思考中…",
+      "you": "你",
+      "assistant": "助手",
+      "fromLibrary": "来自安全指南",
+      "disclaimer": "仅供一般参考，可能有误，不构成法律、移民或理财建议。请不要在这里输入护照号、银行信息或密码。",
+      "suggestionsTitle": "常见问题",
+      "suggestions": [
+        "有人打电话说是中国警察，还让我保密。",
+        "去银行开户要带什么？",
+        "我已经给骗子转了钱，现在怎么办？",
+        "微信上有人说可以用更好的汇率帮我交学费。"
+      ],
+      "contactsTitle": "官方联系方式",
+      "contactsNote": "请始终使用这里的号码，不要使用来电者提供的号码。",
+      "error": "助手暂时无法回答。请使用官方联系方式，或稍后再试。",
+      "tooMany": "发送得太快了，请等一分钟再试。",
+      "urgentTitle": "对方正在给你施压？",
+      "urgentBody": "立刻挂断。不要转账，不要透露任何验证码。然后拨打 159 联系你的银行。"
+    },
+    "safety": {
+      "title": "安全指南",
+      "subtitle": "到英国头几周最实用的简明提示。",
+      "draftNote": "指南草稿，上线前将与学校反诈骗团队共同审核。",
+      "contactsTitle": "官方联系方式",
+      "askCta": "问问免费助手",
+      "doTitle": "应该怎么做"
+    },
+    "missing": "AI 助手目前离线，安全指南里也没有与你的问题直接对应的内容。指南目前包括：\n\n- 自称“警察”“大使馆”或“政府部门”的来电\n- 已经转账或泄露了信息\n- 低价换汇与学费“折扣”\n- 银行开户\n- 电话卡、短信与链接\n- 租房与押金\n- 安全使用 UniBridge\n\n其他问题可以发邮件到 fraud.support@durham.ac.uk，或咨询你的学院。如果此刻有人催你付款，请立刻挂断并拨打 159 联系银行。"
+  }
+}
