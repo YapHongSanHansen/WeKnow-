@@ -1,79 +1,85 @@
 # UniBridge
 
-A bilingual Durham pilot for international students to book help with settling in. The web application runs in one Rust process and binds to loopback. It needs no Next.js server, JavaScript runtime or external database.
+A bilingual Durham pilot where new international students book one-to-one help from verified senior students and university staff.
 
-## Run locally
+The whole app is Rust: [Leptos](https://github.com/leptos-rs/leptos) 0.8 draws every screen on the server and then runs it in the browser as WebAssembly, on top of an Axum server and a SQLite database. There is no Node.js server and no external database.
 
-Install stable Rust and a C toolchain for bundled SQLite. On Windows, use the Visual Studio C++ build tools.
+## Run it
+
+You need stable Rust, a C toolchain for SQLite (on Windows, the Visual Studio C++ build tools), the WebAssembly target and `cargo-leptos`:
 
 ```powershell
-cargo run --locked
+rustup target add wasm32-unknown-unknown
+cargo install cargo-leptos --locked
+cargo leptos watch
 ```
 
-Open [UniBridge](http://127.0.0.1:3100). The first run seeds a separate demo database at `.data/demo.sqlite`. Set `PORT` to change the port. Run from this repository's root so relative paths stay consistent.
+Open http://127.0.0.1:3200. Pages rebuild and reload as you edit. The first run creates a demo database at `.data/demo.sqlite`. Set `PORT` to use another port.
 
-| Route | What to try |
+For an optimised build, run `cargo leptos build --release`. It needs two things to run: `target/release/unibridge.exe` and the `target/site` folder (set `LEPTOS_SITE_ROOT` if it is not at that path).
+
+## The areas
+
+| Address | What is there |
 | --- | --- |
-| `/` | English or Chinese overview, service links and safety guidance |
-| `/user` | Filter ambassadors by study level, degree, language, service, gender, London date and price |
-| `/user/bookings` | Pay for an accepted request, cancel a booking or review a completed session |
-| `/user/consult`, `/user/safety`, `/user/report` | Free consultation, safety guide and incident reporting |
-| `/provider`, `/provider/setup` | Review requests, manage availability and view earnings |
-| `/admin` | Check accounts, approve ambassadors, handle reports, record refunds and payouts |
-| `/signin`, `/user/setup` | Register, sign in and complete a student profile |
+| `/` | Overview, services and safety promises |
+| `/user` | Every ambassador, filtered by study level, language, degree, service, gender, day and rate. Also bookings, consultation, safety guide, reports and account setup |
+| `/provider` | Ambassador requests, sessions, earnings, profile and availability |
+| `/admin` | Verifications, ambassador approvals, bookings and payouts, reports, key numbers. English only |
+| `/signin` | Sign in or create an account. Nothing links here on purpose; type the address |
 
-### Walk through a booking
+Signing in is optional. Anyone not signed in browses as a demo account chosen with **Viewing as**. Every demo account can also be signed into with its email (shown in `/admin/verifications`) and the password `bridge-demo-2026`, for example `mei.lin@durham.example`.
 
-Use the demo switcher as Lin Mei. Choose Wang Xinyi, a service, an open slot and a public meeting point. Send the request. Open the ambassador area as Wang Xinyi and accept. Return to student bookings to pay, mark the session complete as the ambassador and leave a review as the student. Admin bookings shows the 75% ambassador share and 25% platform share.
+### A booking, start to finish
 
-The seeded student can also sign in as `mei.lin@durham.example` with `bridge-demo-2026`. This shared credential is for generated demo fixtures only. Sign out to switch roles. Approval of a new ambassador requires both account verification and confirmation of university approval.
+As Lin Mei, pick Wang Xinyi, choose a length, day and time, and send the request. In `/provider`, accept it as Wang Xinyi. Pay in `/user/bookings`, mark it done in `/provider`, then leave a review. `/admin/bookings` shows the 75/25 split and the payout.
 
-## Architecture
+## What is real and what is a stand-in
 
-- Expo Exact compiles the English and Chinese landing pages from `exact/{en,zh}/app.contract`. The generated HTML is checked in under `src/web` and embedded in the executable.
-- Axum handles HTTP. Rust and Maud render the dynamic dashboard, directory, account, safety and booking pages. Forms use standard browser requests. This repository targets web only.
-- SQLite stores pence as integers, timestamps as UTC seconds and recurring availability as Europe/London wall time. Requests run inside immediate write transactions to recheck availability and the quoted rate.
-- Authentication uses scrypt with legacy password compatibility, expiring server sessions, hashed session tokens and failed-attempt limits.
-- The consultation route returns complete replies. It falls back to the local guide if the configured model is unavailable. The database records counts and sources, without conversation text. An external inference service receives the submitted messages if enabled.
+- **Working:** booking rules, availability, double-booking protection, the fee split, reviews, reports, approvals, accounts, sessions and the sign-in lockout. Every rule is enforced on the server.
+- **Stand-ins:** payments, payouts and refunds are only recorded, no confirmation email is sent, and no ID photo is uploaded.
+- **Draft:** the safety guide needs review by the university's anti-fraud team.
+- **Local only:** the server refuses to listen beyond this computer. The demo accounts and, unless you set a password, the admin area are open to anyone who can reach it.
 
-## Configuration
+## Settings
 
-Set environment variables or use a local, ignored `.env.local` file. The default email domain is `durham.ac.uk`. Configure `ALLOWED_EMAIL_DOMAINS` with a comma-separated list. Optional model variables are `AI_BASE_URL` (default `http://127.0.0.1:11434/v1`), `AI_MODEL` (default `qwen2.5:3b`), `AI_API_KEY` and `AI_RUNTIME`. The runtime label does not verify remote attestation.
+Copy `.env.example` to `.env.local`. Every setting is optional.
 
-**Local demo only.** Demo accounts can be selected without signing in. Admin access is open on the default demo database unless you set `UNIBRIDGE_ADMIN_PASSWORD`. Imported databases require this password for admin access, with the username `admin`. Reset is disabled on imported databases. Payments, payouts, email checks and ID checks are simulated. No ID photo is uploaded. Safety content needs university review before deployment. Do not expose this server through a public tunnel.
+- `ALLOWED_EMAIL_DOMAINS`: who can register, comma separated. Default `durham.ac.uk`.
+- `UNIBRIDGE_ADMIN_PASSWORD`: locks `/admin` behind this password (username `admin`).
+- `UNIBRIDGE_DB`: use an imported database. It must have an admin password set to open `/admin`, and it cannot be reset.
+- `AI_BASE_URL`, `AI_MODEL`, `AI_API_KEY`, `AI_RUNTIME`: the consultation model, any OpenAI-compatible endpoint. Default is Ollama on this machine. Without a model, answers come from the safety guide and say so. Conversations are never stored, only counted.
 
-## Import a legacy pilot
+## Where things are
 
-Keep the legacy project intact. Place this repository in its `rust` subdirectory, stop the legacy server and ensure the old project's Node dependencies are installed. Only this optional conversion needs Node and the original PGlite package. The PowerShell helper opens a temporary copy of `../.data/pg` and pipes the seven application tables to the Rust importer. The importer validates the records and foreign keys, skips sessions and refuses to overwrite an existing file. Accounts without a password hash stay passwordless.
+- `src/app.rs`: document, header, navigation and routes.
+- `src/pages/`: the screens, one file per area.
+- `src/components.rs`: shared building blocks.
+- `src/api.rs`: server functions, the only way screens read or change data.
+- `src/server/`: the rules, database, accounts and AI connection. Never sent to the browser.
+- `src/i18n.rs`: all student and ambassador text. English and Chinese share one type, so a missing translation does not compile.
+- `src/catalog.rs`: services, languages, study levels and public meeting points.
+- `style/main.css`: Tailwind theme. `brand.md` explains it.
+
+Forms such as sign-in work before the browser code loads. Choosing another booking length or day, and the consultation chat, need it.
+
+## Tests
 
 ```powershell
-.\import.ps1 -Name pilot.sqlite
+cargo test --features ssr           # rules, plus the real server over HTTP
+cargo leptos build
+cd end2end; npm install; npm test   # the built app in real Chrome
+```
+
+The browser tests are the only part that uses Node. They run against temporary databases and never touch `.data`. Name suites to run a few, such as `node run.mjs booking accounts`, and set `BIN` to test another build.
+
+## Bring data from the Next.js version
+
+```powershell
+.\import.ps1 -Name pilot.sqlite -Legacy ..\unibridge
 $env:UNIBRIDGE_DB = '.data/pilot.sqlite'
-cargo run --locked
+$env:UNIBRIDGE_ADMIN_PASSWORD = '<choose one>'
+cargo leptos serve
 ```
 
-Set the admin password separately before starting if you want admin access. To return to the demo, unset `UNIBRIDGE_DB`. No database is shipped in Git.
-
-## Rebuild the Exact pages
-
-This is optional unless editing Contract. Use a dedicated toolchain checkout. The helper adds the small Rust build driver from `tools/build_web.rs` to that checkout's `web/src/bin` and runs the web renderer without building the full mobile CLI.
-
-```powershell
-git clone https://github.com/expo/exact.git ../exact-toolchain
-git -C ../exact-toolchain checkout 6684510f00639c0dca3ff64871ca51b7f718bff8
-Push-Location ../exact-toolchain
-bun install --frozen-lockfile
-Pop-Location
-.\tools\build-exact.ps1 -ExactRoot ../exact-toolchain
-cargo build --locked
-```
-
-## Check the app
-
-```powershell
-cargo fmt --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked
-```
-
-The HTTP test runs the binary on an ephemeral loopback port with a temporary database. It checks page rendering, language switching, filters, booking conflicts, ownership, payment, completion, review, payout, consultation fallback, registration and logout.
+Stop the Next.js server first. The script reads a copy of its database, checks every record, skips sessions and never overwrites a file.

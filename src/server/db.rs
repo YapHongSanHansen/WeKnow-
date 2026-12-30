@@ -13,9 +13,7 @@ pub fn init(db: &mut Connection) -> Result<()> {
     db.pragma_update(None, "foreign_keys", true)?;
     let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
     tx.execute_batch(include_str!("schema.sql"))?;
-    if !tx.query_row("SELECT EXISTS(SELECT 1 FROM users)", [], |r| {
-        r.get::<_, bool>(0)
-    })? {
+    if !tx.query_row("SELECT EXISTS(SELECT 1 FROM users)", [], |r| r.get::<_, bool>(0))? {
         seed(&tx)?;
     }
     tx.commit()?;
@@ -86,69 +84,13 @@ fn seed(db: &Connection) -> Result<()> {
         [],
     )?;
     for (id, name, email, gender, college, status, days) in [
-        (
-            "stu-mei",
-            "Lin Mei 林梅",
-            "mei.lin",
-            "female",
-            "Ustinov College",
-            "verified",
-            20,
-        ),
-        (
-            "stu-tong",
-            "Wu Tong 吴桐",
-            "tong.wu",
-            "male",
-            "Collingwood College",
-            "verified",
-            24,
-        ),
-        (
-            "stu-jing",
-            "Xu Jing 徐静",
-            "jing.xu",
-            "female",
-            "St Mary's College",
-            "verified",
-            22,
-        ),
-        (
-            "stu-hao",
-            "Zhang Hao 张浩",
-            "hao.zhang",
-            "male",
-            "South College",
-            "pending",
-            1,
-        ),
-        (
-            "stu-yu",
-            "Chen Yu 陈瑜",
-            "yu.chen",
-            "female",
-            "Hatfield College",
-            "pending",
-            2,
-        ),
-        (
-            "stu-new",
-            "New student",
-            "new.student",
-            "other",
-            "",
-            "unverified",
-            0,
-        ),
-        (
-            "prov-new",
-            "New ambassador",
-            "new.provider",
-            "other",
-            "",
-            "unverified",
-            0,
-        ),
+        ("stu-mei", "Lin Mei 林梅", "mei.lin", "female", "Ustinov College", "verified", 20),
+        ("stu-tong", "Wu Tong 吴桐", "tong.wu", "male", "Collingwood College", "verified", 24),
+        ("stu-jing", "Xu Jing 徐静", "jing.xu", "female", "St Mary's College", "verified", 22),
+        ("stu-hao", "Zhang Hao 张浩", "hao.zhang", "male", "South College", "pending", 1),
+        ("stu-yu", "Chen Yu 陈瑜", "yu.chen", "female", "Hatfield College", "pending", 2),
+        ("stu-new", "New student", "new.student", "other", "", "unverified", 0),
+        ("prov-new", "New ambassador", "new.provider", "other", "", "unverified", 0),
     ] {
         db.execute("INSERT INTO users(id,name,email,role,gender,college,verification,email_confirmed,id_card_submitted,password_hash,created_at)
             VALUES (?,?,?,?,?,nullif(?,''),?,?,?,?,?)",
@@ -167,29 +109,20 @@ fn seed(db: &Connection) -> Result<()> {
             VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",params![p.id,p.status,p.r#type,p.level,approved,approved,p.course,
             p.headline[0],p.headline[1],p.bio[0],p.bio[1],serde_json::to_string(&p.languages)?,serde_json::to_string(&p.services)?,p.rate,created])?;
         for [day, start, end] in &p.windows {
-            db.execute("INSERT INTO availability(provider_id,weekday,start_hour,end_hour) VALUES (?,?,?,?)",params![p.id,day,start,end])?;
+            db.execute(
+                "INSERT INTO availability(provider_id,weekday,start_hour,end_hour) VALUES (?,?,?,?)",
+                params![p.id, day, start, end],
+            )?;
         }
     }
     for b in fixtures.bookings {
-        let p = fixtures
-            .providers
-            .iter()
-            .find(|p| p.id == b.provider)
-            .context("Missing fixture provider")?;
+        let p = fixtures.providers.iter().find(|p| p.id == b.provider).context("Missing fixture provider")?;
         let (offset, hour) = b.starts_at;
         let starts = (0..14)
             .find_map(|i| {
                 let date = today + Duration::days(offset + i * offset.signum());
-                let win = p
-                    .windows
-                    .iter()
-                    .find(|w| w[0] == date.weekday().num_days_from_monday())?;
-                Some(
-                    date.and_hms_opt(win[1] + hour, 0, 0)?
-                        .and_local_timezone(London)
-                        .single()?
-                        .timestamp(),
-                )
+                let win = p.windows.iter().find(|w| w[0] == date.weekday().num_days_from_monday())?;
+                Some(date.and_hms_opt(win[1] + hour, 0, 0)?.and_local_timezone(London).single()?.timestamp())
             })
             .context("No fixture slot")?;
         let total = p.rate * b.hours;
@@ -202,21 +135,45 @@ fn seed(db: &Connection) -> Result<()> {
         } else {
             "unpaid"
         };
-        db.execute("INSERT INTO bookings(id,student_id,provider_id,service,starts_at,duration_minutes,location_id,note,
+        db.execute(
+            "INSERT INTO bookings(id,student_id,provider_id,service,starts_at,duration_minutes,location_id,note,
             hourly_rate_pence,total_pence,platform_fee_pence,provider_payout_pence,status,payment_status,payout_status,
             paid_at,completed_at,cancelled_by,created_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-            params![b.id,b.student,p.id,b.service,starts,b.hours*60,b.location,b.note.unwrap_or_default(),
-                p.rate,total,fee,total-fee,b.status,payment,b.payout.as_deref().unwrap_or("none"),
-                paid.then_some(starts-2*DAY),(b.status=="completed").then_some(starts+b.hours*3600),
-                b.cancelled_by,now.timestamp().min(starts)-3*DAY])?;
+            params![
+                b.id,
+                b.student,
+                p.id,
+                b.service,
+                starts,
+                b.hours * 60,
+                b.location,
+                b.note.unwrap_or_default(),
+                p.rate,
+                total,
+                fee,
+                total - fee,
+                b.status,
+                payment,
+                b.payout.as_deref().unwrap_or("none"),
+                paid.then_some(starts - 2 * DAY),
+                (b.status == "completed").then_some(starts + b.hours * 3600),
+                b.cancelled_by,
+                now.timestamp().min(starts) - 3 * DAY
+            ],
+        )?;
         if let Some((rating, comment)) = b.review {
-            db.execute("INSERT INTO reviews(booking_id,student_id,provider_id,rating,comment,created_at) VALUES (?,?,?,?,?,?)",
-                params![b.id,b.student,p.id,rating,comment,starts+DAY])?;
+            db.execute(
+                "INSERT INTO reviews(booking_id,student_id,provider_id,rating,comment,created_at) VALUES (?,?,?,?,?,?)",
+                params![b.id, b.student, p.id, rating, comment, starts + DAY],
+            )?;
         }
     }
-    db.execute("INSERT INTO reports(id,reporter_id,provider_id,booking_id,category,description,status,created_at)
+    db.execute(
+        "INSERT INTO reports(id,reporter_id,provider_id,booking_id,category,description,status,created_at)
         VALUES ('RP-DEMO01','stu-tong','prov-lei','UB-DEMO09','service',
-        'The ambassador arrived 25 minutes late and did not message me. The session itself was fine.','open',?)",[ago(2)])?;
+        'The ambassador arrived 25 minutes late and did not message me. The session itself was fine.','open',?)",
+        [ago(2)],
+    )?;
     db.execute("INSERT INTO reports(id,reporter_id,category,description,status,admin_note,acknowledged_at,resolved_at,created_at)
         VALUES ('RP-DEMO02','stu-jing','fraud',
         'Someone on WeChat said they were a UniBridge ambassador and asked me to pay a deposit outside the platform. I did not pay.',
@@ -225,11 +182,7 @@ fn seed(db: &Connection) -> Result<()> {
     for i in 0..42 {
         db.execute(
             "INSERT INTO consult_events(lang,source,created_at) VALUES (?,?,?)",
-            params![
-                if i % 4 == 0 { "en" } else { "zh" },
-                if i % 3 == 0 { "library" } else { "ai" },
-                ago(i % 14)
-            ],
+            params![if i % 4 == 0 { "en" } else { "zh" }, if i % 3 == 0 { "library" } else { "ai" }, ago(i % 14)],
         )?;
     }
     Ok(())
@@ -254,8 +207,7 @@ mod tests {
             ("pragma_foreign_key_check", 0),
         ] {
             assert_eq!(
-                db.query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r
-                    .get::<_, i64>(0))?,
+                db.query_row(&format!("SELECT count(*) FROM {table}"), [], |r| r.get::<_, i64>(0))?,
                 count,
                 "{table}"
             );

@@ -1,34 +1,88 @@
 [package]
 name = "unibridge"
-version = "0.2.0"
+version = "0.3.0"
 edition = "2024"
 
-[dependencies]
-base64 = "0.22"
-unicode-normalization = "0.1"
-subtle = "2"
-axum = "0.8"
-tokio = { version="1", features=["full"] }
-rusqlite = {version="0.37",features=["bundled"]}
-maud = "0.27"
-chrono = "0.4"
-chrono-tz = "0.10"
-anyhow = "1"
-serde_json = "1"
-serde = {version="1",features=["derive"]}
-url = "2"
-reqwest = {version="0.12", default-features=false, features=["blocking","json","rustls-tls"]}
-scrypt = "0.11"
-sha2 = "0.10"
-hex = "0.4"
-rand = "0.8"
-dotenvy = "0.15"
+[lib]
+name = "unibridge_app"
+crate-type = ["cdylib", "rlib"]
 
+[dependencies]
+leptos = "0.8"
+leptos_meta = "0.8"
+leptos_router = "0.8"
+serde = { version = "1", features = ["derive"] }
+# Browser only
+console_error_panic_hook = { version = "0.1", optional = true }
+wasm-bindgen = { version = "0.2", optional = true }
+# Server only
+anyhow = { version = "1", optional = true }
+axum = { version = "0.8", optional = true }
+base64 = { version = "0.22", optional = true }
+chrono = { version = "0.4", optional = true }
+chrono-tz = { version = "0.10", optional = true }
+dotenvy = { version = "0.15", optional = true }
+hex = { version = "0.4", optional = true }
+leptos_axum = { version = "0.8", optional = true }
+rand = { version = "0.8", optional = true }
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"], optional = true }
+rusqlite = { version = "0.37", features = ["bundled"], optional = true }
+scrypt = { version = "0.11", optional = true }
+serde_json = { version = "1", optional = true }
+sha2 = { version = "0.10", optional = true }
+subtle = { version = "2", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "net"], optional = true }
+unicode-normalization = { version = "0.1", optional = true }
+url = { version = "2", optional = true }
+
+[dev-dependencies]
+reqwest = { version = "0.12", default-features = false, features = ["blocking", "json", "rustls-tls"] }
+tempfile = "3"
+
+[features]
+hydrate = ["leptos/hydrate", "dep:console_error_panic_hook", "dep:wasm-bindgen"]
+ssr = [
+    "leptos/ssr", "leptos_meta/ssr", "leptos_router/ssr",
+    "dep:anyhow", "dep:axum", "dep:base64", "dep:chrono", "dep:chrono-tz", "dep:dotenvy", "dep:hex",
+    "dep:leptos_axum", "dep:rand", "dep:reqwest", "dep:rusqlite", "dep:scrypt", "dep:serde_json",
+    "dep:sha2", "dep:subtle", "dep:tokio", "dep:unicode-normalization", "dep:url",
+]
+
+[[bin]]
+name = "unibridge"
+required-features = ["ssr"]
+
+[[test]]
+name = "http"
+required-features = ["ssr"]
+
+# Password hashing is unusably slow without optimisation.
 [profile.dev.package.scrypt]
 opt-level = 3
 [profile.dev.package.salsa20]
 opt-level = 3
 
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
 
-[dev-dependencies]
-tempfile = "3"
+[package.metadata.leptos]
+output-name = "unibridge"
+site-root = "target/site"
+site-pkg-dir = "pkg"
+tailwind-input-file = "style/main.css"
+assets-dir = "public"
+site-addr = "127.0.0.1:3200"
+reload-port = 3201
+end2end-cmd = "node run.mjs"
+end2end-dir = "end2end"
+browserquery = "defaults"
+env = "DEV"
+bin-features = ["ssr"]
+bin-default-features = false
+lib-features = ["hydrate"]
+lib-default-features = false
+lib-profile-release = "wasm-release"

@@ -1,22 +1,26 @@
-# Stop Next.js before running this script. Only an isolated copy of ../.data/pg
+# Copies a pilot database from the old Next.js version. Stop Next.js first.
+# -Legacy is the old project's folder. Only an isolated copy of its .data/pg
 # is opened by PGlite. The export never goes through the PowerShell text pipeline.
-param([string]$Name = 'imported.sqlite')
+param([string]$Name = 'imported.sqlite', [string]$Legacy = (Join-Path $PSScriptRoot '../unibridge'))
 $ErrorActionPreference = 'Stop'
 if ($Name -notmatch '^[a-zA-Z0-9_-]+\.sqlite$' -or $Name -eq 'demo.sqlite') {
     throw "Choose a new SQLite filename such as pilot.sqlite"
 }
-$source = (Resolve-Path -LiteralPath (Join-Path $PSScriptRoot '../.data/pg')).Path
+$legacyRoot = (Resolve-Path -LiteralPath $Legacy).Path
+$source = (Resolve-Path -LiteralPath (Join-Path $legacyRoot '.data/pg')).Path
 if (-not (Test-Path -LiteralPath (Join-Path $source 'PG_VERSION'))) { throw "Missing PGlite data" }
 $data = (New-Item -ItemType Directory -Force -Path (Join-Path $PSScriptRoot '.data')).FullName
 $destination = Join-Path $data $Name
 if (Test-Path -LiteralPath $destination) { throw "Destination already exists. Pass -Name with a new filename." }
 Push-Location -LiteralPath $PSScriptRoot
 try {
-    cargo build --locked
+    cargo build --locked --features ssr --bin unibridge
     if ($LASTEXITCODE -ne 0) { throw "Rust build failed" }
     $output = if ($env:CARGO_TARGET_DIR) { $env:CARGO_TARGET_DIR } else { 'target' }
     $exe = (Resolve-Path -LiteralPath (Join-Path $output 'debug/unibridge.exe')).Path
     $temp = New-Item -ItemType Directory -Path (Join-Path $data ("snapshot-" + [guid]::NewGuid().ToString('N')))
+    # PGlite is resolved from the old project's node_modules.
+    Push-Location -LiteralPath $legacyRoot
     try {
         @"
 import { PGlite } from '@electric-sql/pglite';
@@ -64,6 +68,7 @@ try {
         if ($LASTEXITCODE -ne 0) { throw "Import failed" }
         Write-Output "Imported to $destination"
     } finally {
+        Pop-Location
         $resolved = (Resolve-Path -LiteralPath $temp.FullName).Path
         if ((Split-Path -LiteralPath $resolved) -ne $data -or (Split-Path -Path $resolved -Leaf) -notmatch '^snapshot-[a-f0-9]{32}$') {
             throw "Unexpected snapshot path. Cleanup stopped."
