@@ -217,6 +217,52 @@ fn pence(rate: &str) -> Option<i64> {
     format!("{whole}{frac:0<2}").parse().ok()
 }
 
+/// The ticked weekdays with their opening and closing hours.
+fn hours(f: &Fields, c: &Ctx) -> Result<Vec<(i64, i64, i64)>> {
+    let mut windows = vec![];
+    for day in 0..7 {
+        if f.get(&format!("day-{day}")).is_empty() {
+            continue;
+        }
+        let hour = |key: &str| f.get(&format!("{key}-{day}")).parse::<i64>().unwrap_or(-1);
+        let start = hour("start");
+        let end = hour("end");
+        ensure!(
+            start >= 8 && end <= 20 && end > start,
+            "{}",
+            c.t("Use a valid interval between 08:00 and 20:00.", "请选择 08:00 至 20:00 之间的有效时段。")
+        );
+        windows.push((day, start, end));
+    }
+    ensure!(!windows.is_empty(), "{}", c.t("Select at least one day.", "请至少选择一天。"));
+    Ok(windows)
+}
+fn post_hours(db: &Connection, uid: &str, windows: &[(i64, i64, i64)]) -> Result<()> {
+    db.execute("DELETE FROM availability WHERE provider_id=?", [uid])?;
+    for (day, start, end) in windows {
+        db.execute(
+            "INSERT INTO availability(provider_id,weekday,start_hour,end_hour) VALUES (?,?,?,?)",
+            params![uid, day, start, end],
+        )?;
+    }
+    Ok(())
+}
+
+/// Changes only what an ambassador offers and when. Approval and existing bookings stay as they are.
+fn offer(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<()> {
+    let services = tags(f, "services", SERVICES, c)?;
+    let windows = hours(f, c)?;
+    let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
+    ensure!(
+        tx.execute("UPDATE providers SET services=? WHERE user_id=?", params![services, c.provider])? == 1,
+        "{}",
+        c.t("Set up your ambassador profile first.", "请先完善你的大使资料。")
+    );
+    post_hours(&tx, &c.provider, &windows)?;
+    tx.commit()?;
+    Ok(())
+}
+
 fn provider(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<()> {
     let uid = &c.provider;
     let level = f.get("studyLevel");
@@ -246,22 +292,7 @@ fn provider(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<()> {
     );
     let languages = tags(f, "languages", LANGUAGES, c)?;
     let services = tags(f, "services", SERVICES, c)?;
-    let mut windows = vec![];
-    for day in 0..7 {
-        if f.get(&format!("day-{day}")).is_empty() {
-            continue;
-        }
-        let hour = |key: &str| f.get(&format!("{key}-{day}")).parse::<i64>().unwrap_or(-1);
-        let start = hour("start");
-        let end = hour("end");
-        ensure!(
-            start >= 8 && end <= 20 && end > start,
-            "{}",
-            c.t("Use a valid interval between 08:00 and 20:00.", "请选择 08:00 至 20:00 之间的有效时段。")
-        );
-        windows.push((day, start, end));
-    }
-    ensure!(!windows.is_empty(), "{}", c.t("Select at least one day.", "请至少选择一天。"));
+    let windows = hours(f, c)?;
     let tx = db.transaction_with_behavior(TransactionBehavior::Immediate)?;
     let exists =
         tx.query_row("SELECT EXISTS(SELECT 1 FROM providers WHERE user_id=?)", [uid], |r| r.get::<_, bool>(0))?;
@@ -291,13 +322,7 @@ fn provider(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<()> {
         status=CASE WHEN status='rejected' OR (provider_type!=excluded.provider_type AND status='approved') THEN 'pending' ELSE status END,
         university_approved=CASE WHEN provider_type!=excluded.provider_type THEN 0 ELSE university_approved END",
         params![uid,kind,level,course,he,hz,be,bz,languages,services,rate])?;
-    tx.execute("DELETE FROM availability WHERE provider_id=?", [uid])?;
-    for (day, start, end) in windows {
-        tx.execute(
-            "INSERT INTO availability(provider_id,weekday,start_hour,end_hour) VALUES (?,?,?,?)",
-            params![uid, day, start, end],
-        )?;
-    }
+    post_hours(&tx, uid, &windows)?;
     tx.commit()?;
     Ok(())
 }
@@ -319,12 +344,16 @@ pub fn action(db: &mut Connection, c: &Ctx, path: &str, f: &Fields) -> Result<Re
             student(db, c, f)?;
             Ok(("/user/setup".into(), None))
         }
-        "/auth/provider" => {
+        "/auth/provider" | "/auth/offer" => {
             ensure!(
                 c.signed_role.is_empty() || c.signed_role == "provider",
                 "{}",
                 c.t("Use an ambassador account.", "请使用校园大使账户。")
             );
+            if path == "/auth/offer" {
+                offer(db, c, f)?;
+                return Ok(("/provider/offer".into(), None));
+            }
             provider(db, c, f)?;
             Ok(("/provider/setup?saved=1".into(), None))
         }
@@ -528,6 +557,19 @@ mod tests {
         );
         let setup = provider_setup(&db, &c)?;
         assert_eq!((setup.rate.as_str(), setup.windows.len()), ("17.55", 1));
+        let change = Fields::parse(
+            "services=healthcare&services=transport&day-2=on&start-2=9&end-2=12&day-4=on&start-4=13&end-4=20",
+        );
+        action(&mut db, &c, "/auth/offer", &change)?;
+        let setup = provider_setup(&db, &c)?;
+        assert_eq!((setup.status.as_str(), setup.rate.as_str()), ("approved", "17.55"), "nothing else changes");
+        assert_eq!((setup.services.len(), setup.windows.len(), setup.windows[1].end), (2, 2, 20));
+        for wrong in
+            ["services=healthcare", "day-2=on&start-2=9&end-2=12", "services=healthcare&day-2=on&start-2=12&end-2=9"]
+        {
+            assert!(action(&mut db, &c, "/auth/offer", &Fields::parse(wrong)).is_err(), "{wrong}");
+        }
+        assert_eq!(provider_setup(&db, &c)?.windows.len(), 2, "a refused change keeps what was posted");
         assert_eq!(student_setup(&db, &c)?.account.verification, "pending");
         let signed = Ctx { signed_role: "student".into(), ..visitor() };
         assert!(provider_setup(&db, &signed).is_err());

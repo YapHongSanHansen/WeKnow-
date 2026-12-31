@@ -427,11 +427,20 @@ pub struct DictSafety {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DictProviderNav {
     pub home: &'static str,
+    pub offer: &'static str,
     pub setup: &'static str,
 }
 
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DictProviderHome {
+    pub offer_title: &'static str,
+    pub offer_edit: &'static str,
+    pub offer_view: &'static str,
+    pub offer_subtitle: &'static str,
+    pub offer_hint: &'static str,
+    pub offer_save: &'static str,
+    pub offer_saved: &'static str,
+    pub offer_saved_hidden: &'static str,
     pub title: &'static str,
     pub subtitle: &'static str,
     pub not_setup_title: &'static str,
@@ -933,8 +942,16 @@ pub static EN: Dict = Dict {
         ask_cta: "Ask the free assistant",
         do_title: "What to do",
     },
-    provider_nav: DictProviderNav { home: "Dashboard", setup: "Profile and availability" },
+    provider_nav: DictProviderNav { home: "Dashboard", offer: "Services and times", setup: "Profile" },
     provider_home: DictProviderHome {
+        offer_title: "What students can book",
+        offer_edit: "Edit services and times",
+        offer_view: "See it as a student",
+        offer_subtitle: "Choose what you help with and when you are free. Students can only book what you post here.",
+        offer_hint: "Sessions already booked are not affected.",
+        offer_save: "Post services and times",
+        offer_saved: "Posted. Students can book these times now.",
+        offer_saved_hidden: "Saved. Students will see this while your profile is approved and listed.",
         title: "Ambassador dashboard",
         subtitle: "Requests, upcoming sessions and earnings.",
         not_setup_title: "Set up your ambassador profile",
@@ -1394,8 +1411,16 @@ pub static ZH: Dict = Dict {
         ask_cta: "问问免费助手",
         do_title: "应该怎么做",
     },
-    provider_nav: DictProviderNav { home: "工作台", setup: "资料与时间" },
+    provider_nav: DictProviderNav { home: "工作台", offer: "服务与时间", setup: "资料" },
     provider_home: DictProviderHome {
+        offer_title: "学生可以预约的内容",
+        offer_edit: "编辑服务与时间",
+        offer_view: "以学生身份查看",
+        offer_subtitle: "选择你能帮忙的事情和有空的时间。学生只能预约你在这里发布的内容。",
+        offer_hint: "已有的预约不受影响。",
+        offer_save: "发布服务与时间",
+        offer_saved: "已发布，学生现在就可以预约这些时间。",
+        offer_saved_hidden: "已保存。资料获批并上架后，学生就能看到。",
         title: "大使工作台",
         subtitle: "预约请求、即将进行的服务和收入。",
         not_setup_title: "完善你的大使资料",

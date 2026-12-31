@@ -24,7 +24,7 @@ For an optimised build, run `cargo leptos build --release`. It needs two things 
 | --- | --- |
 | `/` | Overview, services and safety promises |
 | `/user` | Every ambassador, filtered by study level, language, degree, service, gender, day and rate. Also bookings, consultation, safety guide, reports and account setup |
-| `/provider` | Ambassador requests, sessions, earnings, profile and availability |
+| `/provider` | Ambassador requests, sessions, earnings and profile. Services and weekly times are posted at `/provider/offer` |
 | `/admin` | Verifications, ambassador approvals, bookings and payouts, reports, key numbers. English only |
 | `/signin` | Sign in or create an account. Nothing links here on purpose; type the address |
 

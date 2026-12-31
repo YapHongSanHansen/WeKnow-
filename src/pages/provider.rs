@@ -45,13 +45,9 @@ fn dashboard(d: Bookings, lang: Lang) -> AnyView {
     let update = action::<api::UpdateBooking, _>();
     let upcoming: Vec<_> = by("confirmed").chain(by("accepted")).collect();
     view! {
-        {header(
-            k.title.into(),
-            k.subtitle,
-            view! { <a href="/provider/setup" class=btn("outline", "")>{t.provider_nav.setup}</a> }.into_any(),
-        )}
+        {header(k.title.into(), k.subtitle, none())}
         <div class="space-y-10">
-            {status}
+            {status} {d.offer.as_ref().map(|o| posted(o, approved, lang))}
             <dl class="grid grid-cols-2 gap-3 lg:grid-cols-4">
                 {stats
                     .into_iter()
@@ -226,6 +222,141 @@ fn check_chips(name: &'static str, title: &str, list: List, chosen: &[String], l
     .into_any()
 }
 
+/// The weekly hours: a tick and two times for each day.
+fn week(windows: &[Window], lang: Lang) -> AnyView {
+    let k = lang.t().provider_setup;
+    let hour = |name: &str, day: u32, value: u32, text: &str| {
+        let hours = (8..=20).map(|h| (h.to_string(), format!("{h:02}:00"))).collect();
+        view! {
+            <label class="flex items-center gap-2 text-sm text-muted-foreground">
+                {text.to_owned()} {select("", format!("{name}[{day}]"), &value.to_string(), hours)}
+            </label>
+        }
+    };
+    let days = (0..7u32)
+        .map(|day| {
+            let window = windows.iter().find(|w| w.weekday == day);
+            let (start, end) = window.map_or((10, 14), |w| (w.start, w.end));
+            view! {
+                <li class="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
+                    <label class="flex min-h-10 w-32 cursor-pointer items-center gap-2.5 font-medium">
+                        <input type="checkbox" name="days[]" value=day checked=window.is_some() class="size-4 accent-primary" />
+                        {label(WEEKDAYS, &day.to_string(), lang.zh())}
+                    </label>
+                    {hour("start", day, start, k.from)} {hour("end", day, end, k.to)}
+                </li>
+            }
+        })
+        .collect_view();
+    view! {
+        <p class="text-sm text-muted-foreground">{k.availability_hint}</p>
+        <ul class="divide-y">{days}</ul>
+    }
+    .into_any()
+}
+
+// ---------- Services and times ----------
+
+#[component]
+pub fn OfferPage() -> impl IntoView {
+    let saved = RwSignal::new(false);
+    view! {
+        <Title text="Services and times" />
+        {page(true, || (), |_| api::get_provider_setup(), move |data, lang| offer(data, saved, lang))}
+    }
+}
+
+fn offer(p: ProviderSetup, saved: RwSignal<bool>, lang: Lang) -> AnyView {
+    let t = lang.t();
+    let k = t.provider_home;
+    if p.status.is_empty() {
+        let start = view! { <a href="/provider/setup" class=btn("primary", "")>{k.not_setup_cta}</a> }.into_any();
+        return empty("user-round-plus", k.not_setup_title, Some(k.not_setup_body), start);
+    }
+    let save = action::<api::SaveOffer, _>();
+    let value = save.value();
+    Effect::new(move |_| {
+        value.with(|v| {
+            if let Some(v) = v {
+                saved.set(v.is_ok());
+            }
+        })
+    });
+    let done = if p.status == "approved" { k.offer_saved } else { k.offer_saved_hidden };
+    let see = (p.status == "approved").then(|| {
+        view! { <a href=format!("/user/find/{}", p.account.id) class=btn("outline", "lg")>{k.offer_view}</a> }
+    });
+    view! {
+        {header(t.provider_nav.offer.into(), k.offer_subtitle, none())}
+        // Any new change makes the last "posted" message out of date.
+        <ActionForm action=save attr:class="space-y-6" on:change=move |_| saved.set(false)>
+            <section class=CARD>{check_chips("services", t.provider_setup.services, SERVICES, &p.services, lang)}</section>
+            <section class=format!("{CARD} space-y-3")>
+                <h2 class="text-lg font-semibold">{t.provider_setup.section_availability}</h2>
+                {week(&p.windows, lang)}
+            </section>
+            {problem(save)} {move || saved.get().then(|| notice("success", done, k.offer_hint, none()))}
+            <div class="flex flex-wrap gap-3">
+                <Submit class=btn("primary", "lg") pending=save.pending()>
+                    {k.offer_save}
+                </Submit>
+                {see}
+            </div>
+        </ActionForm>
+    }
+    .into_any()
+}
+
+/// The dashboard's summary of what is posted.
+fn posted(o: &Offer, listed: bool, lang: Lang) -> AnyView {
+    let k = lang.t().provider_home;
+    view! {
+        <section>
+            <div class="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-lg font-semibold">{k.offer_title}</h2>
+                <div class="flex flex-wrap gap-2">
+                    {listed
+                        .then(|| {
+                            view! { <a href=format!("/user/find/{}", o.person) class=btn("ghost", "")>{k.offer_view}</a> }
+                        })} <a href="/provider/offer" class=btn("primary", "")>{icon("calendar-plus", "size-4")} {k.offer_edit}</a>
+                </div>
+            </div>
+            <div class=format!("{CARD} grid gap-6 md:grid-cols-2")>
+                <ul class="flex flex-wrap content-start gap-2">
+                    {o
+                        .services
+                        .iter()
+                        .map(|id| {
+                            view! {
+                                <li class="inline-flex items-center gap-1.5 self-start rounded-full bg-accent px-3 py-1.5 text-sm font-medium text-accent-foreground">
+                                    {icon(service_icon(id), "size-4")} {label(SERVICES, id, lang.zh())}
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+                <ul class="space-y-1.5 text-sm">
+                    {o
+                        .windows
+                        .iter()
+                        .map(|w| {
+                            view! {
+                                <li class="flex justify-between gap-4">
+                                    <span class="font-medium">{label(WEEKDAYS, &w.weekday.to_string(), lang.zh())}</span>
+                                    <span class="text-muted-foreground tabular-nums">
+                                        {format!("{:02}:00–{:02}:00", w.start, w.end)}
+                                    </span>
+                                </li>
+                            }
+                        })
+                        .collect_view()}
+                </ul>
+            </div>
+        </section>
+    }
+    .into_any()
+}
+
 fn setup(p: ProviderSetup, saved: RwSignal<&'static str>, lang: Lang) -> AnyView {
     let t = lang.t();
     let k = t.provider_setup;
@@ -303,34 +434,7 @@ fn setup(p: ProviderSetup, saved: RwSignal<&'static str>, lang: Lang) -> AnyView
         }
         .into_any(),
     );
-    let hour = |name: &str, day: u32, value: u32, text: &str| {
-        let hours = (8..=20).map(|h| (h.to_string(), format!("{h:02}:00"))).collect();
-        view! {
-            <label class="flex items-center gap-2 text-sm text-muted-foreground">
-                {text.to_owned()} {select("", format!("{name}[{day}]"), &value.to_string(), hours)}
-            </label>
-        }
-    };
-    let days = (0..7u32)
-        .map(|day| {
-            let window = p.windows.iter().find(|w| w.weekday == day);
-            let (start, end) = window.map_or((10, 14), |w| (w.start, w.end));
-            view! {
-                <li class="flex flex-wrap items-center gap-x-4 gap-y-2 py-2.5">
-                    <label class="flex min-h-10 w-32 cursor-pointer items-center gap-2.5 font-medium">
-                        <input type="checkbox" name="days[]" value=day checked=window.is_some() class="size-4 accent-primary" />
-                        {label(WEEKDAYS, &day.to_string(), lang.zh())}
-                    </label>
-                    {hour("start", day, start, k.from)} {hour("end", day, end, k.to)}
-                </li>
-            }
-        })
-        .collect_view();
-    let availability = view! {
-        <p class="text-sm text-muted-foreground">{k.availability_hint}</p>
-        <ul class="divide-y">{days}</ul>
-    }
-    .into_any();
+    let availability = week(&p.windows, lang);
     let tone = match p.status.as_str() {
         "approved" => "good",
         "pending" => "wait",

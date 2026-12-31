@@ -13,7 +13,7 @@ const sees = (page, value) => page.getByText(value).first().waitFor().then(() =>
 const PAGES = [
   "/", "/user", "/user/find/prov-xinyi", "/user/bookings", "/user/bookings/UB-DEMO01", "/user/bookings/UB-DEMO02",
   "/user/bookings/UB-DEMO03", "/user/bookings/UB-DEMO04", "/user/consult", "/user/safety", "/user/setup",
-  "/user/report?booking=UB-DEMO01", "/provider", "/provider/setup", "/provider/bookings/UB-DEMO12",
+  "/user/report?booking=UB-DEMO01", "/provider", "/provider/offer", "/provider/setup", "/provider/bookings/UB-DEMO12",
   "/provider/bookings/UB-DEMO14", "/admin", "/admin/verifications", "/admin/providers", "/admin/bookings",
   "/admin/reports", "/signin", "/nothing-here",
 ];
@@ -312,6 +312,49 @@ export const suites = {
     check("reset restores the original demo", await sees(student, "No ambassadors match those filters"));
   },
 
+  async offer({ open, check }) {
+    const guide = await open();
+    await go(guide, "/provider");
+    const posted = guide.locator("section", { hasText: "What students can book" });
+    check("the dashboard shows what is posted", (await posted.innerText()).includes("Bank account setup") && (await posted.innerText()).includes("Saturday"));
+    await guide.getByRole("link", { name: "Edit services and times" }).click();
+    await guide.getByRole("heading", { name: "Services and times" }).waitFor();
+    const chip = (name) => guide.locator("label", { hasText: name });
+    const day = (name) => guide.locator("li", { hasText: name });
+    await chip("GP registration").click();
+    await chip("Bank account setup").click();
+    await day("Sunday").locator("input").check();
+    await guide.locator("[name='start[6]']").selectOption("15");
+    await guide.locator("[name='end[6]']").selectOption("9");
+    const post = guide.getByRole("button", { name: "Post services and times" });
+    await post.click();
+    check("impossible hours are refused", await sees(guide, "Use a valid interval between 08:00 and 20:00."));
+    await guide.locator("[name='end[6]']").selectOption("18");
+    await day("Monday").locator("input").uncheck();
+    await post.click();
+    check("new services and times are posted", await sees(guide, "Posted. Students can book these times now."));
+    check("the form keeps them", await day("Sunday").locator("input").isChecked()
+      && !(await day("Monday").locator("input").isChecked()) && await chip("GP registration").locator("input").isChecked());
+
+    const student = await open();
+    await go(student, "/user/find/prov-xinyi");
+    const body = await text(student);
+    check("students see the new times", body.includes("15:00–18:00") && !/Monday\s+10:00/.test(body));
+    const services = (await student.locator("#service option").allInnerTexts()).join();
+    check("students can book the new service only", services.includes("GP registration") && !services.includes("Bank account setup"), services);
+    const days = await student.locator("fieldset", { hasText: "Day" }).locator("label").allInnerTexts();
+    check("Sundays are bookable and Mondays are not", days.some((d) => d.includes("Sun")) && !days.some((d) => d.includes("Mon")), days.join());
+    await go(student, "/user?service=healthcare");
+    check("the service filter finds them", await sees(student, /Wang Xinyi/));
+
+    await go(guide, "/provider");
+    check("the dashboard follows", (await posted.innerText()).includes("GP registration") && (await posted.innerText()).includes("15:00–18:00"));
+    await guide.locator("select").first().selectOption("prov-new");
+    await sees(guide, "Set up your ambassador profile");
+    await go(guide, "/provider/offer");
+    check("a new ambassador is sent to setup first", await guide.getByRole("link", { name: "Start setup" }).isVisible());
+  },
+
   async consultation({ open, check, shots }) {
     const page = await open();
     await go(page, "/user/consult");
@@ -359,7 +402,7 @@ export const suites = {
     await Promise.all([
       (async () => {
         for (const [path, name] of [["/user", "directory"], ["/user/find/prov-xinyi", "profile"],
-          ["/provider", "provider"], ["/provider/setup", "provider-setup"], ["/admin/providers", "admin-ambassadors"],
+          ["/provider", "provider"], ["/provider/setup", "provider-setup"], ["/provider/offer", "provider-offer"], ["/admin/providers", "admin-ambassadors"],
           ["/signin?mode=register", "register"]]) await shoot(desktop, path, name);
       })(),
       ...[[desktopHome, "landing"], [phoneHome, "phone-landing"], [darkHome, "dark-landing"]].map(([p, name]) => shoot(p, "/", name)),

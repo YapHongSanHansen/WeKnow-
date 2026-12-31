@@ -197,6 +197,15 @@ pub struct Bookings {
     pub status: String,
     pub note: String,
     pub list: Vec<Booking>,
+    /// What an ambassador has posted. None for students.
+    pub offer: Option<Offer>,
+}
+/// What students can book with an ambassador, and when.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Offer {
+    pub person: String,
+    pub services: Vec<String>,
+    pub windows: Vec<Window>,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

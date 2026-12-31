@@ -172,13 +172,30 @@ pub async fn save_provider(
     ]);
     services.into_iter().for_each(|v| f.push("services", v));
     languages.into_iter().for_each(|v| f.push("languages", v));
+    push_hours(&mut f, days, &start, &end);
+    account_action("/auth/provider", f).await
+}
+#[cfg(feature = "ssr")]
+fn push_hours(f: &mut Fields, days: Vec<u8>, start: &[String], end: &[String]) {
     for day in days {
         let hour = |list: &[String]| list.get(day as usize).cloned().unwrap_or_default();
         f.push(format!("day-{day}"), "on");
-        f.push(format!("start-{day}"), hour(&start));
-        f.push(format!("end-{day}"), hour(&end));
+        f.push(format!("start-{day}"), hour(start));
+        f.push(format!("end-{day}"), hour(end));
     }
-    account_action("/auth/provider", f).await
+}
+/// An ambassador's services and weekly times, posted straight away.
+#[server]
+pub async fn save_offer(
+    #[server(default)] services: Vec<String>,
+    #[server(default)] days: Vec<u8>,
+    #[server(default)] start: Vec<String>,
+    #[server(default)] end: Vec<String>,
+) -> Result<(), ServerFnError> {
+    let mut f = Fields::default();
+    services.into_iter().for_each(|v| f.push("services", v));
+    push_hours(&mut f, days, &start, &end);
+    account_action("/auth/offer", f).await
 }
 
 // ---------- Bookings ----------

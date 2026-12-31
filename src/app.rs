@@ -63,6 +63,7 @@ pub fn App() -> impl IntoView {
                     <ParentRoute path=path!("/provider") view=Outlet ssr=SsrMode::Async>
                         <Route path=path!("") view=provider::DashboardPage ssr=SsrMode::Async />
                         <Route path=path!("/setup") view=provider::SetupPage ssr=SsrMode::Async />
+                        <Route path=path!("/offer") view=provider::OfferPage ssr=SsrMode::Async />
                         <Route path=path!("/bookings/:id") view=provider::BookingPage ssr=SsrMode::Async />
                     </ParentRoute>
                     <ParentRoute path=path!("/admin") view=Outlet ssr=SsrMode::Async>
@@ -236,6 +237,7 @@ fn area_bar(s: &Session, area: &str, path: Memo<String>) -> AnyView {
             t.areas.provider,
             vec![
                 ("/provider", t.provider_nav.home, true, "/provider/bookings/"),
+                ("/provider/offer", t.provider_nav.offer, false, ""),
                 ("/provider/setup", t.provider_nav.setup, false, ""),
             ],
             who(s, "provider"),

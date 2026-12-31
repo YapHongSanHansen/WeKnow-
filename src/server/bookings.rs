@@ -250,7 +250,13 @@ pub fn list(db: &Connection, c: &Ctx, provider: bool) -> Result<Bookings> {
         params![owner, provider],
         |r| Ok((r.get(0)?, r.get(1)?, r.get(2)?)),
     )?;
-    Ok(Bookings { name, status, note, list: rows(db, c, provider, None)? })
+    let offer = if provider {
+        let s = super::accounts::provider_setup(db, c)?;
+        Some(crate::model::Offer { person: c.provider.clone(), services: s.services, windows: s.windows })
+    } else {
+        None
+    };
+    Ok(Bookings { name, status, note, list: rows(db, c, provider, None)?, offer })
 }
 
 /// One booking, only for the student or ambassador it belongs to.
