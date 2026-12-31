@@ -12,7 +12,7 @@ UniBridge is an independent student-led pilot. It deliberately does **not** use 
 
 ## Colour
 
-Defined as CSS variables in `src/app/globals.css`, with a dark set that follows the device setting.
+Defined as CSS variables in `style/main.css`, with a dark set that follows the device setting.
 
 | Token | Light | Use |
 |-------|-------|-----|
@@ -26,6 +26,8 @@ Defined as CSS variables in `src/app/globals.css`, with a dark set that follows 
 | `--muted-foreground` | `oklch(0.47 0.02 250)` | Secondary text |
 
 Always use the tokens (`bg-primary`, `text-muted-foreground`), never raw colour values.
+
+The welcome page adds a morning-light background and a 3D scene (`src/bridge/`): a violet V and K (`--scene-letter`) joined by an amber bridge (`--scene-bridge`). The violet is brighter and bluer than palatinate on purpose. Keep both colours to that scene.
 
 ## Typography
 

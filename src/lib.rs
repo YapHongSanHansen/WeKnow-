@@ -3,6 +3,7 @@
 
 pub mod api;
 pub mod app;
+pub mod bridge;
 pub mod catalog;
 pub mod components;
 pub mod i18n;

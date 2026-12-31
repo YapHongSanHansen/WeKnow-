@@ -88,7 +88,7 @@ fn cookie(reply: &Response) -> String {
 fn every_page_renders_completely_on_the_server() -> Result {
     let s = Server::start(&[])?;
     for (path, text) in [
-        ("/", "Arrive safely"),
+        ("/", "welcome here, exactly as you are"),
         ("/user", "8 ambassadors"),
         ("/user/find/prov-xinyi", "Request a session"),
         ("/user/bookings", "Hello, Lin Mei"),

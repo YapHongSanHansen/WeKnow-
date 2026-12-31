@@ -32,6 +32,62 @@ export const suites = {
   phone: (t) => sweep(t, { viewport: { width: 375, height: 800 }, hasTouch: true, isMobile: true }, "phone"),
   dark: (t) => sweep(t, { colorScheme: "dark" }, "dark"),
 
+  async welcome({ open, check, shots }) {
+    const state = (page, name) => page.locator(`.bridge[data-state=${name}]`).waitFor({ timeout: 40_000 }).then(() => true, () => false);
+    // Counts amber bridge pixels in the gap between the letters, on a copy of what is on screen.
+    const amber = async (page) => {
+      const png = (await page.locator(".bridge canvas").screenshot()).toString("base64");
+      return page.evaluate(async (png) => {
+        const image = new Image();
+        image.src = `data:image/png;base64,${png}`;
+        await image.decode();
+        const c = document.createElement("canvas");
+        [c.width, c.height] = [image.width, image.height];
+        const g = c.getContext("2d");
+        g.drawImage(image, 0, 0);
+        const d = g.getImageData(0, 0, c.width, c.height).data;
+        let n = 0;
+        for (let i = 0; i < d.length; i += 4) if (d[i] > 200 && d[i + 1] > 110 && d[i + 1] < 200 && d[i + 2] < 90) n++;
+        return n;
+      }, png);
+    };
+    const page = await open();
+    await page.goto("/");
+    check("the bridge starts broken", await state(page, "broken"));
+    await page.screenshot({ path: join(shots, "welcome-1-broken.png") });
+    check("the pieces start to join", await state(page, "joining"));
+    await page.waitForTimeout(700);
+    await page.screenshot({ path: join(shots, "welcome-2-joining.png") });
+    check("the bridge connects", await state(page, "connected"));
+    const again = page.getByRole("button", { name: "Build the bridge again" });
+    check("it can be built again", await again.isEnabled());
+    await page.waitForTimeout(6000);
+    await page.screenshot({ path: join(shots, "welcome-3-connected.png") });
+    check("the 3D bridge is really drawn", (await amber(page)) > 1500, `${await amber(page)} amber pixels`);
+    await again.click();
+    check("building it again starts from broken", await state(page, "broken") && await state(page, "connected"));
+    await page.getByRole("link", { name: "I'm a new student" }).click();
+    check("leaving the page works", await sees(page, "8 ambassadors"));
+    await page.goBack();
+    check("coming back plays it again", await state(page, "connected"));
+
+    for (const [name, options] of [["dark", { colorScheme: "dark" }], ["laptop", { viewport: { width: 1366, height: 680 } }],
+      ["phone", { viewport: { width: 375, height: 800 }, isMobile: true, hasTouch: true }]]) {
+      const calm = await open({ reducedMotion: "reduce", ...options });
+      await calm.goto("/");
+      const started = Date.now();
+      check(`${name}, reduced motion: already connected`, await state(calm, "connected") && Date.now() - started < 3500);
+      await calm.waitForTimeout(500);
+      await calm.screenshot({ path: join(shots, `welcome-${name}.png`) });
+    }
+    const flat = await open();
+    await flat.addInitScript(() => (HTMLCanvasElement.prototype.getContext = () => null));
+    await flat.goto("/");
+    check("without WebGL a drawn bridge is shown", await state(flat, "flat") && await flat.locator(".bridge-drawn").isVisible());
+    await flat.waitForTimeout(3600);
+    await flat.screenshot({ path: join(shots, "welcome-flat.png") });
+  },
+
   async booking({ open, check }) {
     const student = await open();
     await go(student, "/user");
@@ -290,16 +346,22 @@ export const suites = {
     const desktop = await open();
     const phone = await open({ viewport: { width: 375, height: 800 }, isMobile: true, hasTouch: true });
     const dark = await open({ colorScheme: "dark" });
+    // The welcome page is taken with its bridge already built.
+    const calm = { reducedMotion: "reduce" };
+    const desktopHome = await open(calm);
+    const phoneHome = await open({ ...calm, viewport: { width: 375, height: 800 }, isMobile: true, hasTouch: true });
+    const darkHome = await open({ ...calm, colorScheme: "dark" });
     const shoot = async (page, path, name) => {
       await go(page, path);
       await page.screenshot({ path: join(shots, `${name}.png`), fullPage: true });
     };
     await Promise.all([
       (async () => {
-        for (const [path, name] of [["/", "landing"], ["/user", "directory"], ["/user/find/prov-xinyi", "profile"],
+        for (const [path, name] of [["/user", "directory"], ["/user/find/prov-xinyi", "profile"],
           ["/provider", "provider"], ["/provider/setup", "provider-setup"], ["/admin/providers", "admin-ambassadors"],
           ["/signin?mode=register", "register"]]) await shoot(desktop, path, name);
       })(),
+      ...[[desktopHome, "landing"], [phoneHome, "phone-landing"], [darkHome, "dark-landing"]].map(([p, name]) => shoot(p, "/", name)),
       shoot(phone, "/user/find/prov-xinyi", "phone-profile"),
       shoot(dark, "/user/bookings/UB-DEMO03", "dark-booking"),
     ]);

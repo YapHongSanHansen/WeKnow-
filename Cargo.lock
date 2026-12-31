@@ -2801,6 +2801,7 @@ dependencies = [
  "unicode-normalization",
  "url",
  "wasm-bindgen",
+ "web-sys",
 ]
 
 [[package]]
