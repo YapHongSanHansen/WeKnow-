@@ -35,6 +35,7 @@ impl Server {
             .env("LEPTOS_OUTPUT_NAME", "unibridge")
             .env_remove("UNIBRIDGE_DB")
             .env_remove("UNIBRIDGE_ADMIN_PASSWORD")
+            .env_remove("UNIBRIDGE_PUBLIC_DEMO")
             .env_remove("AI_API_KEY")
             .env("ALLOWED_EMAIL_DOMAINS", "durham.ac.uk")
             .env("AI_BASE_URL", "http://127.0.0.1:0")
@@ -405,5 +406,67 @@ fn forms_work_before_the_browser_code_loads() -> Result {
     assert!(!back.contains("wrong"), "the password never reaches the address");
     let page = s.http.get(&back).send()?.text()?;
     assert!(page.contains("Incorrect email or password."), "{back}");
+    Ok(())
+}
+
+#[test]
+fn a_public_demo_is_locked_down() -> Result {
+    let password = "a long test password";
+    let s = Server::start(&[("UNIBRIDGE_PUBLIC_DEMO", "1"), ("UNIBRIDGE_ADMIN_PASSWORD", password)])?;
+    let page = s.http.get(&s.url).header("host", "demo.example").send()?;
+    assert_eq!(page.status(), 200);
+    assert!(page.text()?.contains("Public demo with fictional people"));
+    assert_eq!(s.get("/admin", "")?.status(), 401);
+    assert_eq!(s.send::<AdminReset>(&[("confirm", "on")], "")?.status(), 401);
+    assert_eq!(s.http.get(format!("{}/admin", s.url)).basic_auth("admin", Some(password)).send()?.status(), 200);
+    let person = [
+        ("role", "student"),
+        ("name", "Test Student"),
+        ("email", "pilot@durham.ac.uk"),
+        ("password", "sample test password"),
+        ("consent", "on"),
+    ];
+    assert!(s.refused::<Register>(&person, "")?.contains("Registration is closed"));
+    // Pages are served over HTTPS, so only that origin may write, and the session cookie stays on it.
+    let sign_in = |origin: &str| {
+        s.http
+            .post(format!("{}{}", s.url, SignIn::PATH))
+            .header("host", "demo.example")
+            .header("origin", origin)
+            .header("accept", "application/json")
+            .form(&[("email", "mei.lin@durham.example"), ("password", "bridge-demo-2026")])
+            .send()
+    };
+    assert_eq!(sign_in("https://evil.example")?.status(), 403);
+    let reply = sign_in("https://demo.example")?;
+    assert!(reply.status().is_success());
+    assert!(reply.headers()["set-cookie"].to_str()?.contains("; Secure"));
+    Ok(())
+}
+
+#[test]
+fn public_demo_without_a_password_disables_admin() -> Result {
+    let s = Server::start(&[("UNIBRIDGE_PUBLIC_DEMO", "1")])?;
+    assert!(!s.html("/", "")?.contains("href=\"/admin\""));
+    assert!(!s.html("/signin?mode=register", "")?.contains("id=\"register-email\""));
+    assert_eq!(s.get("/admin", "")?.status(), 403);
+    assert_eq!(s.send::<AdminReset>(&[("confirm", "on")], "")?.status(), 403);
+    Ok(())
+}
+
+#[test]
+fn public_demo_rejects_short_admin_passwords() -> Result {
+    for password in ["short", "123456789012345"] {
+        let dir = tempfile::tempdir()?;
+        let status = Command::new(env!("CARGO_BIN_EXE_unibridge"))
+            .current_dir(dir.path())
+            .env("PORT", "0")
+            .env_remove("UNIBRIDGE_DB")
+            .env("UNIBRIDGE_PUBLIC_DEMO", "1")
+            .env("UNIBRIDGE_ADMIN_PASSWORD", password)
+            .stderr(Stdio::null())
+            .status()?;
+        assert!(!status.success(), "started with password {password:?}");
+    }
     Ok(())
 }

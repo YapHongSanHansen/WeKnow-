@@ -11,16 +11,20 @@ use leptos::prelude::*;
 use leptos_axum::{LeptosRoutes, generate_route_list};
 use unibridge_app::{app, server};
 
-/// Local-only guard: right host, same-origin writes, admin password, safe headers.
+/// Guard: right host (local only), same-origin writes, admin password, safe headers.
 async fn guard(State(port): State<u16>, request: Request, next: Next) -> Response {
     let headers = request.headers();
     let host = server::header(headers, "host").to_owned();
     let origin = server::header(headers, "origin");
     let writes = !matches!(*request.method(), Method::GET | Method::HEAD);
-    let foreign = (!origin.is_empty() && origin != format!("http://{host}"))
+    // The host in front of a public demo ends HTTPS and only forwards its own addresses.
+    let public = server::config().public;
+    let scheme = if public { "https" } else { "http" };
+    let foreign = (!origin.is_empty() && origin != format!("{scheme}://{host}"))
         || server::header(headers, "sec-fetch-site") == "cross-site";
     // Checking Host stops another website from reaching this server through DNS rebinding.
-    if ![format!("127.0.0.1:{port}"), format!("localhost:{port}")].contains(&host) || (writes && foreign) {
+    let known = public || [format!("127.0.0.1:{port}"), format!("localhost:{port}")].contains(&host);
+    if !known || (writes && foreign) {
         return StatusCode::FORBIDDEN.into_response();
     }
     let path = request.uri().path().to_owned();
@@ -33,7 +37,7 @@ async fn guard(State(port): State<u16>, request: Request, next: Next) -> Respons
                 return (StatusCode::UNAUTHORIZED, challenge).into_response();
             }
             Err(status) => {
-                let help = "Set UNIBRIDGE_ADMIN_PASSWORD and restart to unlock imported administration.";
+                let help = "Administration is disabled.";
                 return (status, help).into_response();
             }
         }
@@ -73,7 +77,7 @@ async fn main() -> Result<()> {
     if let Ok(port) = std::env::var("PORT") {
         options.site_addr.set_port(port.parse()?);
     }
-    ensure!(options.site_addr.ip().is_loopback(), "This demo only listens on this computer");
+    ensure!(config.public || options.site_addr.ip().is_loopback(), "This demo only listens on this computer");
     let listener = tokio::net::TcpListener::bind(options.site_addr).await?;
     let address = listener.local_addr()?;
 

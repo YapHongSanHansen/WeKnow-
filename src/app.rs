@@ -190,15 +190,14 @@ fn top(s: Session, path: Memo<String>) -> AnyView {
     let set_lang = action::<api::SetLang, _>();
     let html_lang = if s.lang.zh() { "zh-Hans" } else { "en" };
     let other = if s.lang.zh() { "en" } else { "zh" };
-    let areas = vec![
-        ("/user", t.areas.user, false, ""),
-        ("/provider", t.areas.provider, false, ""),
-        ("/admin", t.areas.admin, false, ""),
-    ];
+    let mut areas = vec![("/user", t.areas.user, false, ""), ("/provider", t.areas.provider, false, "")];
+    if !s.public {
+        areas.push(("/admin", t.areas.admin, false, ""));
+    }
     view! {
         <Html attr:lang=html_lang />
         <p class="flex items-center justify-center gap-2 bg-highlight/50 px-4 py-1.5 text-center text-xs font-medium text-highlight-foreground dark:bg-highlight/15 dark:text-highlight">
-            {icon("flask-conical", "size-3.5")} {t.demo.banner}
+            {icon("flask-conical", "size-3.5")} {if s.public { t.demo.public_banner } else { t.demo.banner }}
         </p>
         <header class="sticky top-0 z-40 border-b bg-background/90 backdrop-blur">
             <div class="mx-auto flex min-h-16 max-w-6xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-2 sm:px-6">

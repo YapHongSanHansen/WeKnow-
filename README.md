@@ -39,7 +39,15 @@ As Lin Mei, pick Wang Xinyi, choose a length, day and time, and send the request
 - **Working:** booking rules, availability, double-booking protection, the fee split, reviews, reports, approvals, accounts, sessions and the sign-in lockout. Every rule is enforced on the server.
 - **Stand-ins:** payments, payouts and refunds are only recorded, no confirmation email is sent, and no ID photo is uploaded.
 - **Draft:** the safety guide needs review by the university's anti-fraud team.
-- **Local only:** the server refuses to listen beyond this computer. The demo accounts and, unless you set a password, the admin area are open to anyone who can reach it.
+- **Local by default:** the server only listens on this computer unless public demo mode is enabled. Local admin is open unless you set a password.
+
+## Vercel demo
+
+Use the repository root with the Container preset and no custom build command. `vercel.json` selects the container runtime. `Dockerfile.vercel` runs `cargo leptos build --release --cargo-locked` to build the server with `ssr` and the browser with `hydrate`, then packages both the executable and the site files. A plain Cargo build misses the browser assets.
+
+The container enables `UNIBRIDGE_PUBLIC_DEMO=1` and listens on Vercel's `PORT`. Registration and imported databases are disabled. Admin pages and admin API calls return 403 unless you set `UNIBRIDGE_ADMIN_PASSWORD` (at least 16 ASCII characters) in the project's environment and redeploy.
+
+Use fictional data only. Visitors can switch between shared demo accounts. Each running instance keeps its own temporary SQLite database under `/tmp`. Data can disappear on restart or differ between requests served by different instances.
 
 ## Settings
 

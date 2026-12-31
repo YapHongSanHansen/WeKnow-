@@ -68,6 +68,8 @@ pub struct DemoAccount {
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Session {
     pub lang: Lang,
+    /// The demo is on the internet, so visitors are warned about what they type.
+    pub public: bool,
     /// Set only for a person who signed in on /signin.
     pub me: Option<Account>,
     pub student: String,
@@ -234,6 +236,7 @@ pub struct ProviderSetup {
 pub struct Welcome {
     pub me: Option<Account>,
     pub domains: String,
+    pub registration_open: bool,
 }
 
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]

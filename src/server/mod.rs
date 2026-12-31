@@ -89,10 +89,17 @@ pub struct Config {
     /// The bundled demo database, as opposed to imported pilot data.
     pub demo: bool,
     pub admin_password: String,
+    /// The demo is served on the internet: see UNIBRIDGE_PUBLIC_DEMO in the README.
+    pub public: bool,
 }
 static CONFIG: OnceLock<Config> = OnceLock::new();
 pub fn config() -> &'static Config {
     CONFIG.get().expect("server is configured at startup")
+}
+
+/// Whether this is the demo on the internet. Unit tests run without a configuration.
+pub fn public() -> bool {
+    CONFIG.get().is_some_and(|c| c.public)
 }
 
 /// Reads the environment, opens the database and seeds the demo on first run.
@@ -100,14 +107,20 @@ pub fn start() -> Result<&'static Config> {
     let file = std::env::var_os("UNIBRIDGE_DB").map(PathBuf::from).unwrap_or(".data/demo.sqlite".into());
     let demo = file == std::path::Path::new(".data/demo.sqlite");
     ensure!(demo || file.is_file(), "UNIBRIDGE_DB must point to an existing imported file");
+    let admin_password = std::env::var("UNIBRIDGE_ADMIN_PASSWORD").unwrap_or_default();
+    let public = std::env::var("UNIBRIDGE_PUBLIC_DEMO").as_deref() == Ok("1");
+    ensure!(!public || demo, "UNIBRIDGE_PUBLIC_DEMO only serves the demo database, never imported data");
+    ensure!(
+        !public || admin_password.is_empty() || admin_password.len() >= 16,
+        "UNIBRIDGE_PUBLIC_DEMO needs an UNIBRIDGE_ADMIN_PASSWORD of at least 16 characters"
+    );
     if let Some(dir) = file.parent() {
         std::fs::create_dir_all(dir)?;
     }
     let mut db = connect(&file)?;
     db.execute_batch("PRAGMA journal_mode=WAL;")?;
     db::init(&mut db)?;
-    let admin_password = std::env::var("UNIBRIDGE_ADMIN_PASSWORD").unwrap_or_default();
-    Ok(CONFIG.get_or_init(|| Config { file, demo, admin_password }))
+    Ok(CONFIG.get_or_init(|| Config { file, demo, admin_password, public }))
 }
 fn connect(file: &PathBuf) -> Result<Connection> {
     let db = Connection::open(file)?;
@@ -120,13 +133,13 @@ pub fn header<'a>(h: &'a HeaderMap, key: &str) -> &'a str {
     h.get(key).and_then(|v| v.to_str().ok()).unwrap_or("")
 }
 
-/// Imported data always needs the admin password. The demo stays open unless one is set.
+/// Only a local demo can use admin without a password.
 pub fn admin_allowed(h: &HeaderMap) -> std::result::Result<(), StatusCode> {
     use base64::{Engine, engine::general_purpose::STANDARD};
     use subtle::ConstantTimeEq;
     let password = &config().admin_password;
     if password.is_empty() {
-        return if config().demo { Ok(()) } else { Err(StatusCode::FORBIDDEN) };
+        return if config().demo && !public() { Ok(()) } else { Err(StatusCode::FORBIDDEN) };
     }
     let expected = format!("Basic {}", STANDARD.encode(format!("admin:{password}")));
     if bool::from(header(h, "authorization").as_bytes().ct_eq(expected.as_bytes())) {

@@ -1,0 +1,25 @@
+FROM rust:1.97-trixie AS build
+RUN rustup target add wasm32-unknown-unknown \
+ && curl -fsSL --retry 3 https://github.com/leptos-rs/cargo-leptos/releases/download/v0.3.14/cargo-leptos-x86_64-unknown-linux-gnu.tar.gz -o /tmp/leptos.tar.gz \
+ && echo "469f02126c31c48d281d65bd095d518e8e99ac424685a170f1b9b551e36e764c  /tmp/leptos.tar.gz" | sha256sum -c - \
+ && tar -xzf /tmp/leptos.tar.gz -C /usr/local/bin --strip-components=1 cargo-leptos-x86_64-unknown-linux-gnu/cargo-leptos
+
+WORKDIR /app
+COPY Cargo.toml Cargo.lock ./
+COPY src/ src/
+COPY tests/ tests/
+COPY style/ style/
+COPY public/ public/
+# cargo-leptos selects ssr for the server and hydrate for the browser.
+RUN cargo leptos build --release --cargo-locked \
+ && test -s target/site/pkg/unibridge.css \
+ && test -s target/site/pkg/unibridge.js \
+ && test -s target/site/pkg/unibridge*.wasm
+
+FROM debian:trixie-slim
+COPY --from=build /app/target/release/unibridge /app/unibridge
+COPY --from=build /app/target/site /app/site
+ENV LEPTOS_OUTPUT_NAME=unibridge LEPTOS_SITE_ROOT=/app/site LEPTOS_SITE_ADDR=0.0.0.0:80 LEPTOS_ENV=PROD UNIBRIDGE_PUBLIC_DEMO=1
+# Only the bundled demo database is allowed here. It resets with the instance.
+WORKDIR /tmp
+CMD ["/app/unibridge"]

@@ -33,6 +33,7 @@ pub struct DictCommon {
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct DictDemo {
     pub banner: &'static str,
+    pub public_banner: &'static str,
     pub viewing_as: &'static str,
     pub switch_account: &'static str,
     pub reset: &'static str,
@@ -593,6 +594,7 @@ pub static EN: Dict = Dict {
     },
     demo: DictDemo {
         banner: "Demo build: signing in is optional for now, so anyone can still switch between demo accounts.",
+        public_banner: "Public demo with fictional people. Don't enter real personal details: other visitors can see them, and data resets often.",
         viewing_as: "Viewing as",
         switch_account: "Switch demo account",
         reset: "Reset demo data",
@@ -1072,6 +1074,7 @@ pub static ZH: Dict = Dict {
     },
     demo: DictDemo {
         banner: "演示版本：目前无需登录，任何人都可以切换演示账号。",
+        public_banner: "公开演示版，人物均为虚构。请勿填写真实个人信息：其他访客可以看到，且数据会经常重置。",
         viewing_as: "当前身份",
         switch_account: "切换演示账号",
         reset: "重置演示数据",

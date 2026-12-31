@@ -92,11 +92,13 @@ fn draw(info: Welcome, lang: Lang, creating: RwSignal<bool>) -> AnyView {
     };
     view! {
         <div class="rounded-2xl bg-card p-6 ring-1 ring-foreground/10 sm:p-8">
+            {info.registration_open.then(|| view! {
             <div role="tablist" class="mb-6 grid grid-cols-2 gap-1 rounded-xl bg-muted p-1">
                 {tab(false, a.sign_in_tab)} {tab(true, a.register_tab)}
             </div>
+            })}
             // Both forms stay on the page; the inactive one is hidden, so typed text survives switching tabs.
-            <div role="tabpanel" class="space-y-6" hidden=move || creating.get()>
+            <div role="tabpanel" class="space-y-6" hidden=move || info.registration_open && creating.get()>
                 <div class="space-y-1">
                     <h1 class="text-2xl font-semibold">{a.sign_in_title}</h1>
                     <p class="text-muted-foreground">{a.sign_in_subtitle}</p>
@@ -116,6 +118,7 @@ fn draw(info: Welcome, lang: Lang, creating: RwSignal<bool>) -> AnyView {
                     </Submit>
                 </ActionForm>
             </div>
+            {info.registration_open.then(|| view! {
             <div role="tabpanel" class="space-y-6" hidden=move || !creating.get()>
                 <div class="space-y-1">
                     <h1 class="text-2xl font-semibold">{a.register_title}</h1>
@@ -161,6 +164,7 @@ fn draw(info: Welcome, lang: Lang, creating: RwSignal<bool>) -> AnyView {
                     </div>
                 </ActionForm>
             </div>
+            })}
         </div>
     }
     .into_any()

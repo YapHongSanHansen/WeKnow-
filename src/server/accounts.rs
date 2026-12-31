@@ -34,7 +34,8 @@ pub fn session(db: &Connection, token: &str) -> Result<Option<(String, String)>>
 }
 
 fn cookie(token: &str, max_age: i64) -> String {
-    let secure = if std::env::var("NODE_ENV").as_deref() == Ok("production") { "; Secure" } else { "" };
+    let https = super::public() || std::env::var("NODE_ENV").as_deref() == Ok("production");
+    let secure = if https { "; Secure" } else { "" };
     format!("ub_session={token}; Path=/; HttpOnly; SameSite=Lax; Max-Age={max_age}{secure}")
 }
 
@@ -142,6 +143,7 @@ fn sign_in(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<Redirect> {
 }
 
 fn register(db: &mut Connection, c: &Ctx, f: &Fields) -> Result<Redirect> {
+    ensure!(!super::public(), "{}", c.t("Registration is closed in this public demo.", "公开演示版暂不开放注册。"));
     let email = f.get("email").trim().to_lowercase();
     let name = f.get("name").trim();
     let password = f.get("password");
@@ -404,12 +406,20 @@ pub fn current(db: &Connection, c: &Ctx) -> Result<Session> {
     };
     let me = me(db, c)?;
     let (students, providers) = if me.is_some() { (vec![], vec![]) } else { (demo("student")?, demo("provider")?) };
-    Ok(Session { lang: c.lang(), me, student: c.student.clone(), provider: c.provider.clone(), students, providers })
+    Ok(Session {
+        lang: c.lang(),
+        public: super::public(),
+        me,
+        student: c.student.clone(),
+        provider: c.provider.clone(),
+        students,
+        providers,
+    })
 }
 
 pub fn sign_in_info(db: &Connection, c: &Ctx) -> Result<Welcome> {
     let domains = domains().iter().map(|d| format!("@{d}")).collect::<Vec<_>>().join(", ");
-    Ok(Welcome { me: me(db, c)?, domains })
+    Ok(Welcome { me: me(db, c)?, domains, registration_open: !super::public() })
 }
 
 pub fn student_setup(db: &Connection, c: &Ctx) -> Result<StudentSetup> {
