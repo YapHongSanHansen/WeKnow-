@@ -45,6 +45,12 @@ pub const LEVELS: &[(&str, &str, &str)] = &[
     ("staff", "University staff", "学校职员"),
 ];
 
+/// The two study levels students filter by. Profiles keep the exact level.
+pub const STAGES: List = &[("undergraduate", "Undergraduate", "本科"), ("postgraduate", "Postgraduate", "研究生")];
+pub fn stage(level: &str) -> &str {
+    if matches!(level, "masters" | "phd") { "postgraduate" } else { level }
+}
+
 pub const GENDERS: &[(&str, &str, &str)] =
     &[("female", "Female", "女"), ("male", "Male", "男"), ("other", "Prefer not to say", "不愿透露")];
 

@@ -78,7 +78,7 @@ fn directory(d: Directory, f: Filter, lang: Lang) -> AnyView {
             })}
         <Form method="GET" action="/user" attr:class="mb-8 space-y-4 rounded-xl bg-card p-4 ring-1 ring-foreground/10">
             <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                {choose("level", k.level, &f.level, any(options(LEVELS, lang)))}
+                {choose("level", k.level, stage(&f.level), any(options(STAGES, lang)))}
                 {choose("language", k.language, &f.language, any(options(LANGUAGES, lang)))}
                 {field(
                     "degree",

@@ -127,9 +127,9 @@ fn every_page_renders_completely_on_the_server() -> Result {
 fn directory_filters_come_from_the_address() -> Result {
     let s = Server::start(&[])?;
     for (query, people) in [
-        ("level=masters&language=cmn&degree=finance&service=banking&gender=female&max=1800", vec!["prov-xinyi"]),
+        ("level=postgraduate&language=cmn&degree=finance&service=banking&gender=female&max=1800", vec!["prov-xinyi"]),
         ("degree=law", vec!["prov-yutong"]),
-        ("level=phd", vec!["prov-lei"]),
+        ("level=postgraduate&degree=phd", vec!["prov-lei"]),
         ("degree=impossible", vec![]),
     ] {
         let page = s.html(&format!("/user?{query}"), "")?;

@@ -93,10 +93,11 @@ export const suites = {
     await go(student, "/user");
     // Moving around happens without a full page load.
     await student.evaluate(() => (window.stayed = true));
-    await student.getByLabel("Study level").selectOption("masters");
+    check("study level has two choices", (await student.getByLabel("Study level").locator("option").allInnerTexts()).join() === "Any,Undergraduate,Postgraduate");
+    await student.getByLabel("Study level").selectOption("postgraduate");
     await student.getByRole("button", { name: "Apply filters" }).click();
-    check("filtering updates the list", await sees(student, "2 ambassadors"));
-    check("filters are in the address", student.url().includes("level=masters"));
+    check("filtering updates the list", await sees(student, "3 ambassadors"));
+    check("filters are in the address", student.url().includes("level=postgraduate"));
     await student.getByRole("link", { name: "Clear" }).click();
     check("clearing filters restores the list", await sees(student, "8 ambassadors"));
     await student.getByRole("link", { name: /Wang Xinyi/ }).click();

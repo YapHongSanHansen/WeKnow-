@@ -70,7 +70,7 @@ pub fn list(db: &Connection, c: &Ctx, f: &Filter) -> Result<Directory> {
     let has = |wanted: &str, values: &[String]| wanted.is_empty() || values.iter().any(|v| v == wanted);
     let mut people = vec![];
     for a in listed(db, c.zh)? {
-        if is(&f.level, &a.level)
+        if is(stage(&f.level), stage(&a.level))
             && is(&f.gender, &a.gender)
             && has(&f.service, &a.services)
             && has(&f.language, &a.languages)
@@ -150,7 +150,8 @@ mod tests {
         let names =
             |f: Filter| -> Result<Vec<String>> { Ok(list(&db, &c, &f)?.people.into_iter().map(|p| p.id).collect()) };
         assert_eq!(names(Filter::default())?.len(), 8);
-        assert_eq!(names(Filter { level: "masters".into(), ..Filter::default() })?.len(), 2);
+        assert_eq!(names(Filter { level: "postgraduate".into(), ..Filter::default() })?.len(), 3);
+        assert_eq!(names(Filter { level: "undergraduate".into(), ..Filter::default() })?.len(), 4);
         assert_eq!(names(Filter { degree: " LAW ".into(), ..Filter::default() })?, ["prov-yutong"]);
         assert_eq!(names(Filter { sort: "price".into(), ..Filter::default() })?[0], "prov-emma");
         assert!(profile(&db, &c, "prov-yang").is_err(), "pending profiles are not public");
