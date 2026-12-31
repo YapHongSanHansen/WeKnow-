@@ -71,7 +71,15 @@ cargo leptos build
 cd end2end; npm install; npm test   # the built app in real Chrome
 ```
 
-The browser tests are the only part that uses Node. They run against temporary databases and never touch `.data`. Name suites to run a few, such as `node run.mjs booking accounts`, and set `BIN` to test another build.
+The browser tests are the only part that uses Node. They run against temporary databases and never touch `.data`. Name suites to run a few, such as `node run.mjs booking accounts`.
+
+Debug and release builds both write to `target/site`, and a server only works with browser files from its own kind of build. To test a release build while `cargo leptos watch` is running, give it its own folder:
+
+```powershell
+$env:LEPTOS_SITE_ROOT = 'target/site-release'; cargo leptos build --release; Remove-Item Env:LEPTOS_SITE_ROOT
+$env:BIN = "$PWD/target/release/unibridge.exe"; $env:SITE = "$PWD/target/site-release"
+cd end2end; node run.mjs
+```
 
 ## Bring data from the Next.js version
 

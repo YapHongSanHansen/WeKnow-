@@ -1,6 +1,7 @@
 // Drives the built app in real Chrome. Each suite gets its own server and temporary
 // database, so the suites run side by side. Usage: node run.mjs [suite ...]
 //   BIN=<path to unibridge.exe>  use another build    CHANNEL=msedge  use Edge
+//   SITE=<site folder>  its browser files. Both must come from the same build, debug or release.
 import { spawn } from "node:child_process";
 import { mkdirSync, mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
@@ -20,7 +21,7 @@ function serve(dir) {
   const child = spawn(bin, [], {
     cwd: dir,
     env: {
-      ...process.env, PORT: "0", LEPTOS_OUTPUT_NAME: "unibridge", LEPTOS_SITE_ROOT: join(root, "target/site"),
+      ...process.env, PORT: "0", LEPTOS_OUTPUT_NAME: "unibridge", LEPTOS_SITE_ROOT: process.env.SITE ?? join(root, "target/site"),
       AI_BASE_URL: "http://127.0.0.1:0", UNIBRIDGE_ADMIN_PASSWORD: "", ALLOWED_EMAIL_DOMAINS: "durham.ac.uk",
     },
     stdio: ["ignore", "pipe", "inherit"],
